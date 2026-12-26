@@ -1,0 +1,6 @@
+{
+  "name": "Roast Zodiac",
+  "description": "Funny, sarcastic Chinese horoscope with daily cynical predictions and brutally honest zodiac roast notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

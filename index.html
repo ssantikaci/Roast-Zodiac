@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Roast Zodiac</title>
+<style>
+  :root {
+    --bg: #14100E;
+    --surface: #1C1613;
+    --surface-low: #181310;
+    --surface-high: #2F2520;
+    --surface-highest: #3A2E27;
+    --surface-var: #2B221D;
+    --text: #F4EBDD;
+    --muted: #B5A497;
+    --outline: #54453D;
+    --outline-var: #362B25;
+    --primary: #E85A4F;
+    --on-primary: #2B0705;
+    --primary-cont: #6B1B15;
+    --on-primary-cont: #FFDAD5;
+    --secondary: #67B9A5;
+    --secondary-cont: #19493E;
+    --on-secondary-cont: #B4ECDD;
+    --tertiary: #E5B94C;
+    --tertiary-cont: #563D00;
+    --on-tertiary-cont: #FFE08D;
+    --danger: #D94A38;
+    --warn: #E09F3E;
+    --okay: #4F9D8B;
+    --err-bg: rgba(147, 0, 10, 0.36);
+    --err-border: rgba(255, 180, 171, 0.45);
+    --err-text: #FFDAD6;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+
+    --wood-bg: #1F4A32; --wood-bd: #63C789;
+    --fire-bg: #5E1D1A; --fire-bd: #FF6F61;
+    --earth-bg: #4A3420; --earth-bd: #D4A36A;
+    --metal-bg: #363E47; --metal-bd: #A5B4C2;
+    --water-bg: #193D5C; --water-bd: #5BB3F0;
+  }
+
+  [data-theme="light"] {
+    --bg: #FAF3E6;
+    --surface: #FFFBF3;
+    --surface-low: #F5EDE0;
+    --surface-high: #E7DAC2;
+    --surface-highest: #DFD0B7;
+    --surface-var: #EDE2CE;
+    --text: #1E1714;
+    --muted: #64564E;
+    --outline: #D5C5AF;
+    --outline-var: #E5D8C5;
+    --primary: #B83227;
+    --on-primary: #FFFFFF;
+    --primary-cont: #FFDAD5;
+    --on-primary-cont: #410002;
+    --secondary: #2B6759;
+    --secondary-cont: #B4ECDD;
+    --on-secondary-cont: #00201A;
+    --tertiary: #9C7212;
+    --tertiary-cont: #FDE3A2;
+    --on-tertiary-cont: #2B1C00;
+    --err-bg: #FFDAD6;
+    --err-border: rgba(186, 26, 26, 0.4);
+    --err-text: #410002;
+    --shadow: 0 6px 20px rgba(30, 23, 20, 0.08);
+
+    --wood-bg: #CDEBD7; --wood-bd: #2E7D4F;
+    --fire-bg: #FFD6D2; --fire-bd: #C9302C;
+    --earth-bg: #EEDCC4; --earth-bd: #8C5A2B;
+    --metal-bg: #DDE2E8; --metal-bd: #5C6B7A;
+    --water-bg: #CCE6FA; --water-bd: #1E6FA8;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.45;
+  }
+  .serif { font-family: Georgia, "Times New Roman", "Palatino Linotype", serif; }
+  button, input, select { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; }
+
+  /* App Shell */
+  .app-shell { display: flex; flex-direction: column; min-height: 100vh; }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--outline-var);
+  }
+  .topbar-title {
+    margin: 0; font-size: 22px; font-weight: 700;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .icon-btn {
+    min-width: 44px; height: 44px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--text); background: transparent;
+    transition: background .15s;
+    font-size: 16px; font-weight: 600;
+  }
+  .icon-btn:hover { background: var(--surface-high); }
+  .lang-btn {
+    padding: 0 12px; border: 1px solid var(--outline-var);
+    background: var(--surface-low); font-size: 12px; letter-spacing: .04em;
+    gap: 6px;
+  }
+  .lang-menu-wrap { position: relative; }
+  .dropdown {
+    position: absolute; right: 0; top: 48px; min-width: 150px;
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: 14px; padding: 6px; box-shadow: var(--shadow); z-index: 60;
+  }
+  .dropdown button {
+    width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px;
+    display: flex; justify-content: space-between; align-items: center; font-size: 14px;
+  }
+  .dropdown button:hover, .dropdown button.active { background: var(--surface-high); }
+
+  .main-wrap { display: flex; flex: 1; }
+  .rail {
+    display: none; width: 92px; flex-shrink: 0;
+    background: var(--surface-low); border-right: 1px solid var(--outline-var);
+    padding: 16px 6px; flex-direction: column; gap: 8px;
+    position: sticky; top: 69px; height: calc(100vh - 69px);
+  }
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    background: var(--surface-low); border-top: 1px solid var(--outline-var);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; padding: 6px 2px; border-radius: 14px; min-width: 0;
+    color: var(--muted); font-size: 12px; font-weight: 500;
+  }
+  .nav-item .nav-pill {
+    width: 56px; height: 30px; border-radius: 15px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; transition: background .18s, transform .18s;
+  }
+  .nav-item .nav-label {
+    width: 100%; text-align: center;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .nav-item.active { color: var(--text); font-weight: 700; }
+  .nav-item.active .nav-pill { background: var(--primary-cont); color: var(--on-primary-cont); }
+
+  .content {
+    flex: 1; width: 100%; max-width: 680px; margin: 0 auto;
+    padding: 14px 16px 96px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+
+  @media (min-width: 720px) {
+    .bottom-nav { display: none; }
+    .rail { display: flex; }
+    .content { padding-bottom: 36px; }
+  }
+
+  /* Reusable UI */
+  .card {
+    background: var(--surface); border: 1px solid var(--outline-var);
+    border-radius: 22px; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .card-pad { padding: 18px; }
+  .card-gold { border-color: color-mix(in srgb, var(--tertiary) 48%, transparent); }
+  .eyebrow-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 10px;
+  }
+  .eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--tertiary);
+  }
+  .eyebrow-hint { font-size: 11px; color: var(--muted); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    padding: 5px 9px; border-radius: 8px;
+    background: var(--primary-cont); color: var(--on-primary-cont);
+  }
+  .badge-gold {
+    background: rgba(43, 28, 0, 0.85); color: #FFE08D;
+    border: 1px solid #E5B94C;
+  }
+  .badge-err {
+    background: var(--err-bg); color: var(--err-text);
+    border: 1px solid var(--err-border);
+  }
+
+  /* Element Seal */
+  .seal {
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%; flex-shrink: 0; border-width: 2px; border-style: solid;
+    transition: background .2s, border-color .2s;
+  }
+  .el-wood { background: var(--wood-bg) !important; border-color: var(--wood-bd) !important; }
+  .el-fire { background: var(--fire-bg) !important; border-color: var(--fire-bd) !important; }
+  .el-earth { background: var(--earth-bg) !important; border-color: var(--earth-bd) !important; }
+  .el-metal { background: var(--metal-bg) !important; border-color: var(--metal-bd) !important; }
+  .el-water { background: var(--water-bg) !important; border-color: var(--water-bd) !important; }
+
+  .sign-header {
+    display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+    background: var(--surface-low); border: 1px solid var(--outline-var);
+    border-radius: 16px; padding: 12px 14px;
+  }
+  .sign-header:hover { border-color: var(--tertiary); }
+  .sign-header-main { flex: 1; min-width: 0; }
+  .sign-header-name { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .sign-header-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Hero Almanac & Cookie Banners */
+  .banner-box { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; }
+  .banner-box.cookie { aspect-ratio: 4 / 3; }
+  .banner-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .banner-overlay {
+    position: relative; z-index: 2; height: 100%; padding: 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .banner-vibe { color: #E5B94C; font-style: italic; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .banner-headline { color: #F6EFE2; font-size: clamp(20px, 4.4vw, 27px); font-weight: 700; line-height: 1.18; margin: 0; }
+  .cookie-slip {
+    color: #F6EFE2; font-style: italic; text-align: center;
+    font-size: clamp(18px, 3.8vw, 23px); line-height: 1.32; font-weight: 600;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    margin: 0; padding: 4px 8px;
+    transition: opacity .25s, transform .25s;
+  }
+  .cookie-pop { animation: cookiePop .38s cubic-bezier(.22, 1.4, .36, 1); }
+  @keyframes cookiePop {
+    0% { transform: scale(.93); }
+    100% { transform: scale(1); }
+  }
+
+  /* Buttons */
+  .btn-row { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    min-height: 48px; border-radius: 14px; padding: 0 18px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-weight: 700; font-size: 14px; transition: opacity .15s, transform .1s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--primary); color: var(--on-primary); flex: 1; }
+  .btn-outline { border: 1px solid var(--outline); color: var(--text); background: transparent; }
+  .btn-locked { background: var(--surface-highest); color: var(--muted); flex: 1; }
+  .btn-full { width: 100%; }
+
+  /* Segmented Control */
+  .segmented {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--outline); border-radius: 14px; overflow: hidden;
+  }
+  .segmented button {
+    min-height: 44px; font-size: 13px; font-weight: 600;
+    border-right: 1px solid var(--outline); color: var(--muted);
+  }
+  .segmented button:last-child { border-right: none; }
+  .segmented button.active { background: var(--secondary-cont); color: var(--on-secondary-cont); }
+
+  /* Meters */
+  .meter-item { padding: 12px 0; border-bottom: 1px solid var(--outline-var); }
+  .meter-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .meter-item:first-child { padding-top: 0; }
+  .meter-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .meter-track { height: 9px; border-radius: 6px; background: var(--surface-var); overflow: hidden; margin-bottom: 6px; }
+  .meter-fill { height: 100%; border-radius: 6px; transition: width .5s ease; }
+  .meter-verdict { font-size: 12px; color: var(--muted); }
+
+  /* Omens Grid */
+  .omens-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .omen-tile {
+    background: var(--surface); border: 1px solid var(--outline-var);
+    border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .omen-label { font-size: 11px; color: var(--tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .omen-val { font-size: 14px; font-weight: 600; }
+
+  /* Warning Box */
+  .warning-box {
+    margin: 14px 14px 0; padding: 12px; border-radius: 14px;
+    background: var(--err-bg); border: 1px solid var(--err-border);
+    color: var(--err-text); display: flex; gap: 10px; align-items: flex-start;
+    font-size: 13px;
+  }
+
+  /* Elements Guide */
+  .chip-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  .el-chip {
+    min-height: 44px; padding: 0 14px; border-radius: 22px; flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
+    border: 1px solid var(--outline-var); background: var(--surface-low); color: var(--text);
+  }
+  .el-chip.active { border-width: 2px; }
+
+  /* Signs Grid */
+  .signs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .sign-card {
+    background: var(--surface); border: 1px solid var(--outline-var);
+    border-radius: 18px; padding: 14px; text-align: left;
+    display: flex; flex-direction: column; gap: 8px; width: 100%;
+  }
+  .sign-card:hover { border-color: var(--tertiary); }
+  .sign-card.is-you { border-color: var(--primary); }
+
+  /* Clash */
+  .clash-pickers { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+  .select-box {
+    width: 100%; min-height: 46px; border-radius: 12px; padding: 0 10px;
+    background: var(--surface-low); border: 1px solid var(--outline); font-size: 14px; font-weight: 600;
+  }
+  .score-ring {
+    font-size: 42px; font-weight: 800; line-height: 1; text-align: center;
+  }
+  .info-row { padding: 10px 0; border-bottom: 1px solid var(--outline-var); }
+  .info-row:last-child { border-bottom: none; }
+  .info-k { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--tertiary); font-weight: 700; margin-bottom: 3px; }
+
+  /* Search Input */
+  .text-input {
+    width: 100%; min-height: 48px; border-radius: 14px; padding: 0 14px;
+    background: var(--surface-low); border: 1px solid var(--outline); font-size: 15px;
+  }
+  .text-input:focus { outline: none; border-color: var(--tertiary); }
+
+  /* Modal / Sheet */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(0, 0, 0, 0.62); display: flex; align-items: flex-end; justify-content: center;
+    padding: 0;
+  }
+  @media (min-width: 600px) { .modal-backdrop { align-items: center; padding: 20px; } }
+  .modal-sheet {
+    width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+    background: var(--surface); border: 1px solid var(--outline);
+    border-radius: 26px 26px 0 0; padding: 20px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  @media (min-width: 600px) { .modal-sheet { border-radius: 26px; } }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .modal-title { margin: 0; font-size: 20px; font-weight: 700; }
+
+  /* Onboarding */
+  .onboarding {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px 16px;
+  }
+  .onb-card {
+    width: 100%; max-width: 440px; background: var(--surface);
+    border: 1px solid var(--outline-var); border-radius: 26px;
+    padding: 28px 22px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 18px; text-align: center;
+  }
+  .lang-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .lang-tile {
+    min-height: 54px; border-radius: 14px; border: 1px solid var(--outline-var);
+    background: var(--surface-low); font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .lang-tile.active { border: 2px solid var(--primary); background: var(--primary-cont); color: var(--on-primary-cont); }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%);
+    z-index: 100; background: var(--surface-highest); color: var(--text);
+    border: 1px solid var(--outline); border-radius: 14px;
+    padding: 12px 16px; font-size: 13px; font-weight: 600;
+    max-width: calc(100vw - 32px); box-shadow: var(--shadow);
+    animation: fadeUp .2s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translate(-50%, 10px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+  .divider { height: 1px; background: var(--outline-var); margin: 4px 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px; padding: 4px 9px; border-radius: 999px;
+    background: var(--surface-high); color: var(--text);
+  }
+  ul.clean { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+  .year-chip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .pick-sign-btn {
+    border: 1px solid var(--outline-var); border-radius: 14px; padding: 10px 6px;
+    background: var(--surface-low); display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 12px; font-weight: 600;
+  }
+  .pick-sign-btn.active { border: 2px solid var(--primary); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ==================== DATA ==================== */
+  const MAX_DAILY_COOKIES = 3;
+  const STORAGE_KEY = 'roast_zodiac_state_v1';
+
+  const LANGUAGES = [
+    { code: 'tr', short: 'TR', name: 'Türkçe' },
+    { code: 'en', short: 'EN', name: 'English' },
+    { code: 'es', short: 'ES', name: 'Español' },
+    { code: 'de', short: 'DE', name: 'Deutsch' }
+  ];
+
+  const ELEMENTS = [
+    { key: 'WOOD', symbol: '🌳', digits: '4, 5', cls: 'el-wood', names: { tr:'Ağaç', en:'Wood', es:'Madera', de:'Holz' } },
+    { key: 'FIRE', symbol: '🔥', digits: '6, 7', cls: 'el-fire', names: { tr:'Ateş', en:'Fire', es:'Fuego', de:'Feuer' } },
+    { key: 'EARTH', symbol: '⛰️', digits: '8, 9', cls: 'el-earth', names: { tr:'Toprak', en:'Earth', es:'Tierra', de:'Erde' } },
+    { key: 'METAL', symbol: '⚙️', digits: '0, 1', cls: 'el-metal', names: { tr:'Metal', en:'Metal', es:'Metal', de:'Metall' } },
+    { key: 'WATER', symbol: '💧', digits: '2, 3', cls: 'el-water', names: { tr:'Su', en:'Water', es:'Agua', de:'Wasser' } }
+  ];
+  const EL_MAP = Object.fromEntries(ELEMENTS.map(e => [e.key, e]));
+
+  const SIGNS = [
+    { key:'RAT', emoji:'🐀', fixed:'WATER', nums:'2, 3', years:'1972, 1984, 1996, 2008, 2020', worst:'HORSE', best:'DRAGON', dir:{tr:'Kuzey',en:'North',es:'Norte',de:'Norden'},
+      names:{tr:'Sıçan',en:'Rat',es:'Rata',de:'Ratte'} },
+    { key:'OX', emoji:'🐂', fixed:'EARTH', nums:'1, 4', years:'1973, 1985, 1997, 2009, 2021', worst:'GOAT', best:'ROOSTER', dir:{tr:'Merkez',en:'Center',es:'Centro',de:'Zentrum'},
+      names:{tr:'Öküz',en:'Ox',es:'Buey',de:'Büffel'} },
+    { key:'TIGER', emoji:'🐅', fixed:'WOOD', nums:'1, 3, 4', years:'1974, 1986, 1998, 2010, 2022', worst:'MONKEY', best:'DOG', dir:{tr:'Doğu',en:'East',es:'Este',de:'Osten'},
+      names:{tr:'Kaplan',en:'Tiger',es:'Tigre',de:'Tiger'} },
+    { key:'RABBIT', emoji:'🐇', fixed:'WOOD', nums:'3, 4, 6', years:'1975, 1987, 1999, 2011, 2023', worst:'ROOSTER', best:'PIG', dir:{tr:'Doğu',en:'East',es:'Este',de:'Osten'},
+      names:{tr:'Tavşan',en:'Rabbit',es:'Conejo',de:'Hase'} },
+    { key:'DRAGON', emoji:'🐉', fixed:'EARTH', nums:'1, 6, 7', years:'1976, 1988, 2000, 2012, 2024', worst:'DOG', best:'MONKEY', dir:{tr:'Merkez',en:'Center',es:'Centro',de:'Zentrum'},
+      names:{tr:'Ejderha',en:'Dragon',es:'Dragón',de:'Drache'} },
+    { key:'SNAKE', emoji:'🐍', fixed:'FIRE', nums:'2, 8, 9', years:'1977, 1989, 2001, 2013, 2025', worst:'PIG', best:'OX', dir:{tr:'Güney',en:'South',es:'Sur',de:'Süden'},
+      names:{tr:'Yılan',en:'Snake',es:'Serpiente',de:'Schlange'} },
+    { key:'HORSE', emoji:'🐎', fixed:'FIRE', nums:'2, 3, 7', years:'1978, 1990, 2002, 2014, 2026', worst:'RAT', best:'TIGER', dir:{tr:'Güney',en:'South',es:'Sur',de:'Süden'},
+      names:{tr:'At',en:'Horse',es:'Caballo',de:'Pferd'} },
+    { key:'GOAT', emoji:'🐐', fixed:'EARTH', nums:'2, 7', years:'1979, 1991, 2003, 2015, 2027', worst:'OX', best:'RABBIT', dir:{tr:'Merkez',en:'Center',es:'Centro',de:'Zentrum'},
+      names:{tr:'Keçi',en:'Goat',es:'Cabra',de:'Ziege'} },
+    { key:'MONKEY', emoji:'🐒', fixed:'METAL', nums:'4, 9', years:'1980, 1992, 2004, 2016, 2028', worst:'TIGER', best:'RAT', dir:{tr:'Batı',en:'West',es:'Oeste',de:'Westen'},
+      names:{tr:'Maymun',en:'Monkey',es:'Mono',de:'Affe'} },
+    { key:'ROOSTER', emoji:'🐓', fixed:'METAL', nums:'5, 7, 8', years:'1981, 1993, 2005, 2017, 2029', worst:'RABBIT', best:'SNAKE', dir:{tr:'Batı',en:'West',es:'Oeste',de:'Westen'},
+      names:{tr:'Horoz',en:'Rooster',es:'Gallo',de:'Hahn'} },
+    { key:'DOG', emoji:'🐕', fixed:'EARTH', nums:'3, 4, 9', years:'1982, 1994, 2006, 2018, 2030', worst:'DRAGON', best:'HORSE', dir:{tr:'Merkez',en:'Center',es:'Centro',de:'Zentrum'},
+      names:{tr:'Köpek',en:'Dog',es:'Perro',de:'Hund'} },
+    { key:'PIG', emoji:'🐖', fixed:'WATER', nums:'2, 5, 8', years:'1983, 1995, 2007, 2019, 2031', worst:'SNAKE', best:'GOAT', dir:{tr:'Kuzey',en:'North',es:'Norte',de:'Norden'},
+      names:{tr:'Domuz',en:'Pig',es:'Cerdo',de:'Schwein'} }
+  ];
+  const SIGN_MAP = Object.fromEntries(SIGNS.map((s, i) => [s.key, { ...s, idx: i }]));
+
+  const STRINGS = {
+    tr: {
+      appTitle:'Roast Zodiac', navToday:'Bilgi', navCookie:'Kurabiye', navClash:'Kapışma', navSigns:'Burçlar',
+      cookieTitle:'Şans Kurabiyesi', clashTitle:'Burç Kapışması', signsTitle:'12 Şüpheli', settingsTitle:'Ayarlar',
+      dailyAlmanac:'GÜNLÜK ALMANAK', personalizedTitle:'KİŞİSEL SARKASTİK ANALİZ', damageReport:'HASAR RAPORU',
+      omensTitle:'ŞÜPHELİ ALAMETLER', omensHint:'Her girişte yenilenir', infamousTitle:'TARİHTEKİ KARANLIK İKİZİN',
+      infamousExact:'Aynı burç & element', infamousSign:'Aynı burç', infamousWhy:'Vukuat Özeti', infamousLink:'Ortak Noktanız',
+      luckyObject:'Şanslı Eşya', luckyColor:'Şanslı Renk', avoidToday:'Uzak Dur', leastHour:'En Az Kötü Saat',
+      crackAnother:'Kurabiye Kır', share:'Paylaş', copied:'Panoya kopyalandı.',
+      cookieQuota:'Kalan hak', cookieLimitTitle:'Kurabiye Kotası Doldu (3/3)',
+      cookieLimitWarn:'Fazla kalori alma! Bugünlük 3 kurabiye hakkın doldu. Yarın taze kırıntılar için yine gelirsin.',
+      cookieLocked:'Kota Doldu (3/3)', roastMeNow:'Şimdi Gömsün',
+      brutality:'ACIMASIZLIK SEVİYESİ', intLabels:['Hafif','Sert','Nükleer'],
+      intDesc:['Kibar ama iğneleyici bakış','Yumuşatmasız acı gerçek','Kadim kozmik hayal kırıklığı'],
+      meters:['Aşk','Kariyer','Para','Akıl Sağlığı'],
+      clashSub:'İki burcun bir hafta sonu tatilini ne kadar hızlı mahvedeceğini gör.',
+      firstSuspect:'BİRİNCİ ŞÜPHELİ', secondSuspect:'İKİNCİ ŞÜPHELİ', randomize:'Rastgele',
+      firstArg:'İlk Kavga', bestCase:'En İyi İhtimal', worstCase:'En Kötü İhtimal', howEnds:'Nasıl Biter',
+      worstNemesis:'BAŞ DÜŞMAN', leastAwful:'EH İŞTE',
+      elementsTitle:'5 Element & Özellikleri',
+      elementsNote:'Batı astrolojisindeki Hava/Su/Ateş/Toprak yerine Çin burçlarında 5 element vardır: Ağaç, Ateş, Toprak, Metal ve Su. Doğum yılının son rakamı elementini belirler.',
+      yearDigits:'Yıl sonu', traitsLabel:'TEMEL ÖZELLİKLER', balanceLabel:'DENGE TAVSİYESİ',
+      searchHint:'Burç, huy veya kusur ara...', youBadge:'SEN', years:'Yıllar',
+      subTraits:'ALT ÖZELLİKLER & POLARİTE', polarity:'Polarite', fixedEl:'Sabit Element',
+      luckyNums:'Şanslı Sayılar', luckyDir:'Şanslı Yön', strengths:'SÖZDE GÜÇLÜ YÖNLER',
+      flaws:'ÖLÜMCÜL KUSURLAR', fear:'GİZLİ KORKU', career:'KARİYER KADERİ',
+      variants:'ELEMENTE GÖRE DEĞİŞİMİ', clashWith:'Kapış:',
+      yourSign:'Burcun', change:'Değiştir', appearance:'GÖRÜNÜM', language:'DİL',
+      themes:{system:'Sistem',dark:'Koyu',light:'Kağıt'}, replayIntro:'Açılışı Tekrarla',
+      pickerTitle:'Doğum Yılını İtiraf Et', pickerSub:'Yılını gir ya da burcunu doğrudan seç. Ocak veya Şubat başında doğduysan Ay Yeni Yılı\'nı kontrol et.',
+      byYear:'DOĞUM YILINA GÖRE', pickDirect:'VEYA BURCUNU SEÇ', cancel:'İptal', close:'Kapat',
+      onbTag:'KOZMİK GERÇEKLİK KONTROLÜ', onbLangTitle:'Dilini Seç', onbLangSub:'Yıldızların sana hangi dilde laf sokacağını belirle.',
+      cont:'Devam Et', onbYearTitle:'Kaç Yılında Doğdun?', onbYearSub:'Çin burcunu ve acı gerçeği görmek için 1920 ile 2026 arası bir yıl gir.',
+      onbYearErr:'1920 ile 2026 arasında geçerli bir yıl gir.', onbReveal:'Burcumu Göster',
+      onbYourIs:'ÇİN BURCUN', onbEnter:'Roast Zodiac\'a Gir',
+      notifOk:'Taze bir laf sokma gönderildi.', notifNo:'Tarayıcı bildirimi engelli, ekranda gösterildi.',
+      deckNote:'620 benzersiz sarkastik kurabiye hazır • Sıralı dönüş'
+    },
+    en: {
+      appTitle:'Roast Zodiac', navToday:'Info', navCookie:'Cookie', navClash:'Clash', navSigns:'Signs',
+      cookieTitle:'Fortune Cookie', clashTitle:'Zodiac Clash', signsTitle:'The 12 Suspects', settingsTitle:'Roast Settings',
+      dailyAlmanac:'DAILY ALMANAC', personalizedTitle:'SARCASTIC PROFILE', damageReport:'DAMAGE REPORT',
+      omensTitle:'QUESTIONABLE OMENS', omensHint:'Refreshes every visit', infamousTitle:'INFAMOUS ZODIAC TWIN',
+      infamousExact:'Exact sign & element', infamousSign:'Same sign', infamousWhy:'Notorious For', infamousLink:'Shared Flaw',
+      luckyObject:'Lucky Object', luckyColor:'Lucky Color', avoidToday:'Avoid', leastHour:'Least Terrible Hour',
+      crackAnother:'Crack a Cookie', share:'Share', copied:'Copied to clipboard.',
+      cookieQuota:'Left today', cookieLimitTitle:'Cookie Diet Active (3/3)',
+      cookieLimitWarn:'Easy on the calories! You\'ve cracked all 3 cookies today. Come back tomorrow for fresh roast crumbs.',
+      cookieLocked:'Limit Reached (3/3)', roastMeNow:'Roast Me Now',
+      brutality:'BRUTALITY LEVEL', intLabels:['Mild','Brutal','Nuclear'],
+      intDesc:['Polite HR-approved side-eye','Sharp truth with zero cushioning','Ancient cosmic disappointment'],
+      meters:['Romance','Career','Finances','Sanity'],
+      clashSub:'See how fast two signs ruin a weekend trip together.',
+      firstSuspect:'FIRST SUSPECT', secondSuspect:'SECOND SUSPECT', randomize:'Randomize',
+      firstArg:'First Argument', bestCase:'Best Case', worstCase:'Worst Case', howEnds:'How It Ends',
+      worstNemesis:'WORST NEMESIS', leastAwful:'LEAST AWFUL',
+      elementsTitle:'5 Elements & Traits',
+      elementsNote:'Unlike Western astrology (Air/Water/Fire/Earth), the Chinese zodiac runs on 5 elements: Wood, Fire, Earth, Metal, and Water. The last digit of your birth year picks yours.',
+      yearDigits:'Year ends in', traitsLabel:'KEY TRAITS', balanceLabel:'BALANCE TIP',
+      searchHint:'Search sign, trait, or flaw...', youBadge:'YOU', years:'Years',
+      subTraits:'SUB-TRAITS & POLARITY', polarity:'Polarity', fixedEl:'Fixed Element',
+      luckyNums:'Lucky Numbers', luckyDir:'Lucky Direction', strengths:'BACKHANDED STRENGTHS',
+      flaws:'FATAL FLAWS', fear:'SECRET FEAR', career:'CAREER DESTINY',
+      variants:'BY ELEMENT', clashWith:'Clash With',
+      yourSign:'Your Zodiac Sign', change:'Change', appearance:'APPEARANCE', language:'LANGUAGE',
+      themes:{system:'System',dark:'Lacquer',light:'Parchment'}, replayIntro:'Replay Intro',
+      pickerTitle:'Confess Your Birth Year', pickerSub:'Enter a year or skip straight to your animal. If born in Jan or early Feb, double-check Lunar New Year.',
+      byYear:'BY BIRTH YEAR', pickDirect:'OR PICK YOUR SIGN DIRECTLY', cancel:'Cancel', close:'Close',
+      onbTag:'IMPERIAL REALITY CHECK', onbLangTitle:'Choose Your Language', onbLangSub:'Pick how the stars should insult you today.',
+      cont:'Continue', onbYearTitle:'What Year Were You Born?', onbYearSub:'Enter a year between 1920 and 2026 to uncover your Chinese zodiac verdict.',
+      onbYearErr:'Enter a valid year between 1920 and 2026.', onbReveal:'Reveal My Horoscope',
+      onbYourIs:'YOUR CHINESE ZODIAC', onbEnter:'Enter Roast Zodiac',
+      notifOk:'A fresh roast just landed.', notifNo:'Browser notifications blocked; shown here instead.',
+      deckNote:'620 unique sarcastic cookies ready • Non-repeating deck'
+    },
+    es: {
+      appTitle:'Roast Zodiac', navToday:'Info', navCookie:'Galleta', navClash:'Choque', navSigns:'Signos',
+      cookieTitle:'Galleta de la Fortuna', clashTitle:'Choque Zodiacal', signsTitle:'Los 12 Sospechosos', settingsTitle:'Ajustes',
+      dailyAlmanac:'ALMANAQUE DIARIO', personalizedTitle:'PERFIL SARCÁSTICO', damageReport:'REPORTE DE DAÑOS',
+      omensTitle:'AUGURIOS DUDOSOS', omensHint:'Se renueva al entrar', infamousTitle:'GEMELO INFAME',
+      infamousExact:'Mismo signo y elemento', infamousSign:'Mismo signo', infamousWhy:'Infame por', infamousLink:'Defecto en común',
+      luckyObject:'Objeto de suerte', luckyColor:'Color de suerte', avoidToday:'Evita hoy', leastHour:'Hora menos terrible',
+      crackAnother:'Abrir galleta', share:'Compartir', copied:'Copiado al portapapeles.',
+      cookieQuota:'Te quedan', cookieLimitTitle:'Dieta de galletas (3/3)',
+      cookieLimitWarn:'¡No te pases con las calorías! Ya abriste tus 3 galletas de hoy. Vuelve mañana por más verdades crujientes.',
+      cookieLocked:'Límite alcanzado (3/3)', roastMeNow:'Destrúyeme ya',
+      brutality:'NIVEL DE BRUTALIDAD', intLabels:['Suave','Brutal','Nuclear'],
+      intDesc:['Indirecta educada apta para oficina','Verdad filosa sin almohadón','Decepción cósmica milenaria'],
+      meters:['Romance','Carrera','Finanzas','Cordura'],
+      clashSub:'Mira qué rápido dos signos arruinan una escapada juntos.',
+      firstSuspect:'PRIMER SOSPECHOSO', secondSuspect:'SEGUNDO SOSPECHOSO', randomize:'Aleatorio',
+      firstArg:'Primera pelea', bestCase:'Mejor escenario', worstCase:'Peor escenario', howEnds:'Cómo termina',
+      worstNemesis:'PEOR NÉMESIS', leastAwful:'MENOS TERRIBLE',
+      elementsTitle:'5 Elementos y Rasgos',
+      elementsNote:'A diferencia del zodiaco occidental, el horóscopo chino usa 5 elementos: Madera, Fuego, Tierra, Metal y Agua. El último dígito de tu año define el tuyo.',
+      yearDigits:'Año termina en', traitsLabel:'RASGOS CLAVE', balanceLabel:'CONSEJO DE EQUILIBRIO',
+      searchHint:'Buscar signo, rasgo o defecto...', youBadge:'TÚ', years:'Años',
+      subTraits:'SUBRASGOS Y POLARIDAD', polarity:'Polaridad', fixedEl:'Elemento fijo',
+      luckyNums:'Números de suerte', luckyDir:'Dirección de suerte', strengths:'VIRTUDES DUDOSAS',
+      flaws:'DEFECTOS FATALES', fear:'MIEDO SECRETO', career:'DESTINO LABORAL',
+      variants:'SEGÚN EL ELEMENTO', clashWith:'Chocar con',
+      yourSign:'Tu signo zodiacal', change:'Cambiar', appearance:'APARIENCIA', language:'IDIOMA',
+      themes:{system:'Sistema',dark:'Laca',light:'Papel'}, replayIntro:'Ver inicio otra vez',
+      pickerTitle:'Confiesa tu año de nacimiento', pickerSub:'Elige tu año o ve directo a tu animal. Revisa el Año Nuevo Lunar si naciste en enero o inicio de febrero.',
+      byYear:'POR AÑO', pickDirect:'O ELIGE TU SIGNO DIRECTAMENTE', cancel:'Cancelar', close:'Cerrar',
+      onbTag:'GOLPE DE REALIDAD IMPERIAL', onbLangTitle:'Elige tu idioma', onbLangSub:'Escoge en qué idioma quieres que te insulten los astros.',
+      cont:'Continuar', onbYearTitle:'¿En qué año naciste?', onbYearSub:'Escribe un año entre 1920 y 2026 para ver tu horóscopo chino.',
+      onbYearErr:'Escribe un año válido entre 1920 y 2026.', onbReveal:'Revelar mi horóscopo',
+      onbYourIs:'TU SIGNO CHINO', onbEnter:'Entrar a Roast Zodiac',
+      notifOk:'Una puya fresca acaba de llegar.', notifNo:'Notificaciones bloqueadas; mostrada aquí.',
+      deckNote:'620 galletas sarcásticas listas • Sin repetir'
+    },
+    de: {
+      appTitle:'Roast Zodiac', navToday:'Info', navCookie:'Glückskeks', navClash:'Duell', navSigns:'Zeichen',
+      cookieTitle:'Glückskeks', clashTitle:'Tierkreis-Duell', signsTitle:'Die 12 Verdächtigen', settingsTitle:'Einstellungen',
+      dailyAlmanac:'TAGESALMANACH', personalizedTitle:'SARKASTISCHES PROFIL', damageReport:'SCHADENSBERICHT',
+      omensTitle:'FRAGWÜRDIGE OMEN', omensHint:'Bei jedem Start neu', infamousTitle:'BERÜCHTIGTER ZWILLING',
+      infamousExact:'Gleiches Zeichen & Element', infamousSign:'Gleiches Zeichen', infamousWhy:'Berüchtigt für', infamousLink:'Gemeinsamer Makel',
+      luckyObject:'Glücksgegenstand', luckyColor:'Glücksfarbe', avoidToday:'Meiden', leastHour:'Erträglichste Stunde',
+      crackAnother:'Keks knacken', share:'Teilen', copied:'In die Zwischenablage kopiert.',
+      cookieQuota:'Übrig heute', cookieLimitTitle:'Keks-Diät aktiv (3/3)',
+      cookieLimitWarn:'Nicht zu viele Kalorien! Dein Limit von 3 Glückskeksen heute ist voll. Komm morgen wieder.',
+      cookieLocked:'Limit erreicht (3/3)', roastMeNow:'Roaste mich jetzt',
+      brutality:'BRUTALITÄTSSTUFE', intLabels:['Mild','Brutal','Nuklear'],
+      intDesc:['Höflicher Seitenhieb mit HR-Siegel','Scharfe Wahrheit ohne Polster','Uralte kosmische Enttäuschung'],
+      meters:['Liebe','Karriere','Finanzen','Verstand'],
+      clashSub:'Sieh zu, wie schnell zwei Zeichen einen Kurztrip ruinieren.',
+      firstSuspect:'ERSTER VERDÄCHTIGER', secondSuspect:'ZWEITER VERDÄCHTIGER', randomize:'Zufällig',
+      firstArg:'Erster Streit', bestCase:'Bester Fall', worstCase:'Schlimmster Fall', howEnds:'Wie es endet',
+      worstNemesis:'ERZFEIND', leastAwful:'AM WENIGSTEN ÜBEL',
+      elementsTitle:'5 Elemente & Eigenschaften',
+      elementsNote:'Anders als westliche Sternzeichen kennt der chinesische Tierkreis 5 Elemente: Holz, Feuer, Erde, Metall und Wasser. Die letzte Ziffer deines Geburtsjahrs entscheidet.',
+      yearDigits:'Jahr endet auf', traitsLabel:'MERKMALE', balanceLabel:'BALANCE-TIPP',
+      searchHint:'Zeichen, Trait oder Makel suchen...', youBadge:'DU', years:'Jahre',
+      subTraits:'UNTERMERKMALE & POLARITÄT', polarity:'Polarität', fixedEl:'Festes Element',
+      luckyNums:'Glückszahlen', luckyDir:'Glücksrichtung', strengths:'FRAGLICHE STÄRKEN',
+      flaws:'FATALE SCHWÄCHEN', fear:'GEHEIME ANGST', career:'KARRIERE-SCHICKSAL',
+      variants:'NACH ELEMENT', clashWith:'Duell mit',
+      yourSign:'Dein Tierkreiszeichen', change:'Ändern', appearance:'DESIGN', language:'SPRACHE',
+      themes:{system:'System',dark:'Lack',light:'Papier'}, replayIntro:'Intro wiederholen',
+      pickerTitle:'Beichte dein Geburtsjahr', pickerSub:'Wähle ein Jahr oder direkt dein Tier. Bei Jan/Anfang Feb bitte das Mond-Neujahr prüfen.',
+      byYear:'NACH GEBURTSJAHR', pickDirect:'ODER DIREKT AUSWÄHLEN', cancel:'Abbrechen', close:'Schließen',
+      onbTag:'IMPERIALER REALITÄTSCHECK', onbLangTitle:'Wähle deine Sprache', onbLangSub:'Such dir aus, in welcher Sprache dich die Sterne beleidigen.',
+      cont:'Weiter', onbYearTitle:'In welchem Jahr bist du geboren?', onbYearSub:'Gib ein Jahr zwischen 1920 und 2026 für dein chinesisches Horoskop ein.',
+      onbYearErr:'Bitte ein Jahr zwischen 1920 und 2026 eingeben.', onbReveal:'Horoskop enthüllen',
+      onbYourIs:'DEIN TIERKREISZEICHEN', onbEnter:'Zu Roast Zodiac',
+      notifOk:'Ein frischer Roast ist gerade gelandet.', notifNo:'Browser-Benachrichtigungen blockiert; hier angezeigt.',
+      deckNote:'620 einzigartige Kekse bereit • Ohne Wiederholung'
+    }
+  };
+
+  /* Sign Profiles (TR + EN/ES/DE fallback enriched) */
+  const PROFILES = {
+    tr: {
+      RAT:['Fırsatçı Planlayıcı','Her grup sohbetini ikramlı bir networking etkinliği sanır.',['Becerikli (bedava yemeğin yerini bilir)','Güçlü hafıza (2014\'teki ayıpları unutmaz)','Tatlı dilli (bir işi düştüğünde)'],['Sekme ve süresi geçmiş kupon biriktirir','Hesabı eşit bölmekten nefret eder','En azını hızlı yapıp övünür'],'Bir şeye tam etiket fiyatı ödemek.','Maillere "Önceki notuma istinaden" diye başlayan orta kademe müdür.'],
+      OX:['Sessiz Yük Katırı','Tüm ekibi sessizce taşır, sonra ömür boyu başa kakar.',['Güvenilir (vazgeçmeyecek kadar inatçı)','Sabırlı (Wi-Fi bekleyen yanardağ gibi)','Sağlam (2009\'dan beri aynı fikirde)'],['Uzlaşmayı zayıflık sanır','"Tamam" kelimesini tehdit gibi yazar','Fikrini değiştirmek 14 iş günü sürer'],'Saat 18:00\'den sonra çıkan ani planlar.','Tablonun gerçekten nasıl çalıştığını bilen tek kişi.'],
+      TIGER:['Başrol Tehlikesi','Yüksek ses ve ani kararları stratejik plan sanır.',['Cesur (sözleşmeyi okumadan imzalar)','Çekici (özellikle drama için)','Atılgan (başkalarını da gönüllü yazar)'],['Talimatlara alerjisi vardır','Salı öğlene kadar 7 hobi başlatır','Özür dilemeyi ekstrem spor sanır'],'Çarşamba günü sıradan görünmek.','Üründen çok logosuyla uğraşan girişimci.'],
+      RABBIT:['Kadife Kaygı','Sakin görünürken arka kapıdan kaçış rotasını hesaplar.',['Diplomatik (terlememek için herkese hak verir)','Zevkli (ev ışığını sessizce yargılar)','Nazik (atıştırmalığı kaybolana kadar)'],['Buluşmayı 20 dakika kala iptal eder','Yatakta kalmayı romantikleştirir','Ufak eleştiriyi faciaya çevirir'],'Önceden mesaj atılmadan çalan telefon.','Kusursuz mazeret metinleri küratörü.'],
+      DRAGON:['Kendini Efsane Sanan','Odadaki tek mitolojik varlık ve kimsenin unutmasına izin vermez.',['Karizmatik (büyük salonlarda)','Hırslı (taslak bitmeden alkış ister)','Cömert (istenmeyen tavsiyelerde)'],['Hafif eleştiriyi ihanet sayar','Her hikâyeye dramatik esle başlar','Diğerlerinin de işi olduğunu unutur'],'Alkışın başkasında daha yüksek çıkması.','Tek slayt ve üç övgüyle çıkan konuşmacı.'],
+      SNAKE:['Pasif-Agresif Kâhin','Sırrını zaten bilir, duruşunu yargılar ve cumaya kadar susar.',['Sezgisel (herkesten eşit şüphelenir)','Soğukkanlı (küçük intikamlar planlarken)','Keskin dilli (tek kaşla tartışma bitirir)'],['Mesajı okur, gizem için 9 saat bekler','Unutmaz, nadiren açıklama yapar','Boş sohbetten nefret eder'],'Popüler bir şeye heyecanlanmış görünmek.','Sırf "ben demiştim" demek için iki kat ücret alan danışman.'],
+      HORSE:['Bağlılık Kaçağı','Ufukları vaat eder, 15 dakikalık dişçi randevusundan kaçar.',['Enerjik (özellikle gece yarısı)','Dürüst (kapıdan çıkıp giderken)','Bağımsız (kaybolsa da sormaz)'],['Projeleri %78\'de bırakır','Rutini hak ihlali sanır','"Yakında görüşelim" deyip 3 yıl kaybolur'],'Salı akşamlarına sabitlenen ortak takvim.','Yolun yarısında priz arayan dijital göçebe.'],
+      GOAT:['Estetik Felaket','Bulutlara duygulanır, markette süt bitince dağılır.',['Yaratıcı (küçük işleri operaya çevirir)','Empatik (başkasının kaosunu da alır)','Estetik (6 mum, 0 pil)'],['Harcamayı terapi sanır','Tek maile cevap için 3 motivasyon ister','Her kahvaltıda kişilik değiştirir'],'Sert floresan ışık ve kesin teslim tarihi.','Asla bitmeyen bir moodboard direktörü.'],
+      MONKEY:['Kaos Danışmanı','Sorunu çözecek kadar zeki, daha komiğini çıkaracak kadar sıkılgan.',['Hazırcevap (cezalardan konuşarak kurtulur)','Esnek (anlık bahanelerle yaşar)','Yaratıcı (istenmeyen kestirmeler bulur)'],['12 saniyeden uzun ciddiyete alerjik','Ortamı karıştırıp masum oynar','Kurnazlığı bilgelik sanır'],'Wi-Fi\'sız bir odada sessizlik.','Sistem açığı avcısı ve grup sohbeti kundakçısı.'],
+      ROOSTER:['Gürültülü Excel','Dil bilgini, duruşunu ve zamanlamanı düzeltmek için uyanır.',['Dakik (2 dakikalık gecikmeyi yargılar)','Dikkatli (eğri tabloyu anında görür)','Özenli ("rahat" kombin için 40 dakika)'],['Eleştiriyi sevgi dili sanır','Küçük hatayı asla gömmez','Denetim istenmeyince şaşırır'],'Kırışık ve hazırlıksız yakalanmak.','Ruhsal olarak apartman yöneticisi.'],
+      DOG:['Şüpheci Aziz','17 gizli ahlak sınavını geçersen sonuna kadar sadık.',['Sadık (kötü dizilere bile)','İlkeli (akşam yemeği mahkeme olur)','Korumacı (sesli yanıtla kavga eder)'],['En kötüsünü bekleyip haklı çıkınca sevinir','Her haksızlığa mırıldanır','İyimserlikten şüphe duyar'],'Komşunun gerçekten iyi biri çıkması.','Tek kişilik etik kurulu.'],
+      PIG:['Lüks Destekçisi','Kısa bir market işini pahalı öğle yemeği ve 3 saatlik şekerlemeye çevirir.',['Sıcakkanlı (fazla çabuk affeder)','Keyifli (en iyi atıştırmalığı getirir)','Dürüst (kötü ekmeği gizleyemez)'],['"Kendimi şımartayım" anayasa maddesi','Abartılı yorumlara güvenir','Rahatlığı üretkenlik sanır'],'Hayal kırıklığı yaratan bir restoran önerisi.','Yanlışlıkla ekstra ara sıcak söyleyen moral şefi.']
+    },
+    en: {
+      RAT:['Opportunistic Overachiever','Treats every group chat like a networking event with snacks.',['Resourceful (knows where free food is)','Sharp memory (for slights from 2014)','Charming (when needing a ride)'],['Hoards tabs & expired coupons','Refuses to split bills evenly','Proud of doing the bare minimum fast'],'Paying full retail price for anything.','Middle manager sending "Per my last note."'],
+      OX:['Load-Bearing Martyr','Silently carries the whole team, then holds it against them forever.',['Dependable (too stubborn to quit)','Patient (like a volcano without Wi-Fi)','Grounded (immovable since 2009)'],['Thinks compromise is a defect','Replies "fine." like a threat','Takes 14 business days to pivot'],'Spontaneous plans after 6 PM.','The only person who understands the spreadsheet.'],
+      TIGER:['Main Character Hazard','Mistakes sheer volume and sudden pivots for a coherent plan.',['Fearless (skipped reading the contract)','Magnetic (mostly to drama)','Bold (volunteers everyone else too)'],['Allergic to instructions','Starts 7 hobbies before Tuesday','Apologizes like an extreme sport'],'Being mildly ordinary on a Wednesday.','Founder whose logo took longer than the product.'],
+      RABBIT:['Velvet Anxiety','Looks serene while rehearsing an escape route through the patio.',['Diplomatic (agrees to avoid sweating)','Tasteful (judges your lighting)','Gentle (until snacks vanish)'],['Ghosts plans 20 minutes before','Romanticizes staying in bed','Turns feedback into tragedy'],'An unannounced phone call.','Curator of immaculate excuse notes.'],
+      DRAGON:['Delusional Royalty','The only mythical creature in the room and won\'t let you forget it.',['Charismatic (in huge auditoriums)','Ambitious (wants applause early)','Generous (with unsolicited advice)'],['Treats criticism like treason','Starts stories with dramatic pauses','Forgets others have schedules'],'Someone else getting more praise.','Keynote speaker with 1 slide and 3 egos.'],
+      SNAKE:['Passive-Aggressive Oracle','Knows your secret, judges your posture, says nothing till Friday.',['Intuitive (suspects everyone equally)','Composed (plotting minor karma)','Eloquent (ends debates with one brow)'],['Reads texts, waits 9 hours','Never forgets, rarely clarifies','Treats small talk like labor'],'Showing excitement for mainstream things.','Consultant charging double for "I told you so."'],
+      HORSE:['Runaway Commitment-Phobe','Promises the horizon, sprints away from a dentist call.',['Energetic (especially past midnight)','Honest (walking out the door)','Independent (lost without asking)'],['Leaves projects at 78% forever','Treats routine as punishment','Vanishes 3 years after "see you soon"'],'A joint Tuesday calendar.','Digital nomad hunting power outlets.'],
+      GOAT:['Artistic Calamity','Moved by clouds, undone by a minor grocery shortage.',['Creative (turns errands into opera)','Empathetic (adopts everyone\'s chaos)','Aesthetic (6 candles, 0 batteries)'],['Shops as emotional coping','Needs 3 pep talks for one email','New personality per brunch'],'Fluorescent lights & firm deadlines.','Creative director of an eternal mood board.'],
+      MONKEY:['Chaos Consultant','Brilliant enough to solve the problem, bored enough to invent a worse one.',['Quick-witted (talks out of tickets)','Adaptable (improvised excuses)','Inventive (shortcuts nobody asked for)'],['Allergic to 12 seconds of seriousness','Stirs the pot, hates soup','Confuses cleverness with wisdom'],'Silence in a room with no Wi-Fi.','Loophole strategist & group-chat instigator.'],
+      ROOSTER:['Loud Spreadsheet','Wakes up ready to correct your grammar, posture, and timeline.',['Punctual (judges 2-min delays)','Observant (spots crooked frames)','Immaculate (40 min for "casual")'],['Critique as a love language','Never lets a typo die in peace','Shocked nobody asked for an audit'],'Showing up wrinkled and unprepared.','Unpaid HOA president in spirit.'],
+      DOG:['Suspicious Saint','Loyal to the end if you pass 17 unspoken moral vibe checks.',['Loyal (even to bad TV shows)','Principled (dinner becomes court)','Protective (fights voice menus)'],['Expects the worst & celebrates','Mutters about every injustice','Distrusts free optimism'],'Learning the neighbor really is nice.','Ethics committee of one.'],
+      PIG:['Luxury Enabler','Turns "one quick errand" into an expensive lunch and 3-hour nap.',['Warm-hearted (forgives too fast)','Enjoyable (brings best snacks)','Honest (hates bad bread)'],['"Treat yourself" is constitutional','Trusts overly glossy reviews','Confuses comfort with progress'],'A disappointing restaurant pick.','Chief Morale Officer ordering extra appetizers.']
+    },
+    es: {
+      RAT:['Oportunista con agenda','Trata cada chat grupal como networking con comida gratis.',['Astuto (sabe dónde hay bocadillos)','Buena memoria (para rencores)','Encantador (cuando necesita favor)'],['Acumula pestañas y cupones','No quiere dividir la cuenta igual','Presume hacer lo mínimo rápido'],'Pagar precio completo.','Jefe medio de "Según mi último correo".'],
+      OX:['Mártir de carga pesada','Carga al equipo en silencio y lo recuerda por siempre.',['Confiable (terco para rendirse)','Paciente (volcán sin Wi-Fi)','Firme (inamovible desde 2009)'],['Cree que ceder es defecto','Responde "bien." como amenaza','Tarda 14 días en cambiar de idea'],'Planes espontáneos tras las 6 PM.','Quien entiende el Excel.'],
+      TIGER:['Riesgo de protagonista','Confunde hablar fuerte con tener un plan.',['Valiente (no leyó el contrato)','Magnético (para el drama)','Decidido (ofrece a otros)'],['Alérgico a instrucciones','Inicia 7 hobbies antes del martes','Se disculpa como deporte extremo'],'Ser normal un miércoles.','Fundador obsesionado con el logo.'],
+      RABBIT:['Ansiedad de terciopelo','Sereno mientras calcula la salida por el patio.',['Diplomático (dice sí para no sudar)','Elegante (juzga tu luz)','Dulce (hasta faltar su snack)'],['Cancela 20 minutos antes','Romantiza quedarse en cama','Vuelve críticas en tragedia'],'Llamada sin aviso previo.','Curador de excusas impecables.'],
+      DRAGON:['Realeza delirante','Única criatura mítica en la sala y no deja olvidarlo.',['Carismático (en auditorios)','Ambicioso (aplausos antes)','Generoso (con consejos no pedidos)'],['Crítica como traición','Pausas dramáticas eternas','Olvida horarios ajenos'],'Que otro reciba más aplausos.','Orador con 1 lámina y 3 elogios.'],
+      SNAKE:['Oráculo pasivo-agresivo','Sabe tu secreto, juzga tu postura y calla hasta el viernes.',['Intuitivo (desconfía de todos)','Sereno (planeando karmas)','Elocuente (una ceja basta)'],['Lee y espera 9 horas','No olvida ni aclara','Odia charla trivial'],'Entusiasmo por lo común.','Consultor que dice "te lo dije".'],
+      HORSE:['Fugitivo del compromiso','Promete el horizonte y huye del dentista.',['Enérgico (de madrugada)','Honesto (al salir)','Independiente (se pierde solo)'],['Deja proyectos al 78%','Odia la rutina','Desaparece 3 años'],'Calendario compartido.','Nómada buscando enchufes.'],
+      GOAT:['Calamidad artística','Llora por nubes y colapsa si falta pan.',['Creativo (trámites en ópera)','Empático (adopta caos)','Estético (6 velas, 0 pilas)'],['Compra como terapia','Necesita ánimos para un mail','Humor distinto cada brunch'],'Luz fría y plazos.','Director de moodboards eternos.'],
+      MONKEY:['Consultor del caos','Resuelve problemas y se aburre hasta crear otros peores.',['Ingenioso (evade multas)','Adaptable (excusas rápidas)','Inventivo (atajos raros)'],['Alérgico a 12s de seriedad','Mete cizaña y jura odiar drama','Astucia ≠ sabiduría'],'Silencio sin Wi-Fi.','Estratega de vacíos legales.'],
+      ROOSTER:['Hoja de cálculo ruidosa','Corrige tu gramática y tu vida.',['Puntual (juzga 2 min)','Observador (ve todo chueco)','Impecable (40 min en casual)'],['Critica como afecto','No perdona errores menores','Sorprendido si no piden auditoría'],'Llegar arrugado.','Presidente de vecinos espiritual.'],
+      DOG:['Santo sospechoso','Leal si pasas 17 pruebas morales secretas.',['Leal (hasta a malas series)','Justiciero (cena = juicio)','Protector (pelea con bots)'],['Espera lo peor','Murmura por injusticias','Duda del optimismo'],'Un vecino realmente amable.','Comité de ética de uno.'],
+      PIG:['Facilitador de lujos','Convierte un mandado en almuerzo caro y siesta.',['Cálido (perdona rápido)','Agradable (mejores snacks)','Sincero (odia pan malo)'],['"Me lo merezco" siempre','Cree reseñas exageradas','Confort = productividad'],'Mala recomendación gastronómica.','Director de entradas extra.']
+    },
+    de: {
+      RAT:['Opportunist mit Kalender','Nutzt jeden Gruppenchat als Networking mit Snacks.',['Findig (kennt Gratis-Buffets)','Scharfes Gedächtnis','Charmant (bei Bedarf)'],['Hortet Tabs & Gutscheine','Teilt Rechnungen ungern gleich','Stolz aufs schnelle Minimum'],'Den vollen Preis zahlen.','Teamleiter für "Wie bereits erwähnt".'],
+      OX:['Tragender Märtyrer','Schleppt das Team still und trägt es ewig nach.',['Zuverlässig (zu stur)','Geduldig (Vulkan ohne WLAN)','Bodenständig'],['Kompromiss = Schwäche','"Passt." als Drohung','14 Werktage Meinungswechsel'],'Spontanpläne nach 18 Uhr.','Einzige Excel-Kenner.'],
+      TIGER:['Hauptfigur-Risiko','Verwechselt Lautstärke mit einem Plan.',['Mutig (Vertrag übersprungen)','Magnetisch (für Drama)','Entschlossen'],['Allergisch gegen Anleitungen','7 Hobbys vor Dienstag','Entschuldigt sich extrem'],'Mittwochs normal sein.','Gründer mit Logo-Fokus.'],
+      RABBIT:['Samt-Panik','Ruhig, während der Fluchtweg berechnet wird.',['Diplomatisch','Geschmackvoll','Sanft (bis Snacks fehlen)'],['Sagt 20 min vorher ab','Romantisiert das Bett','Kritik = Drama'],'Anruf ohne Vorwarnung.','Kurator bester Ausreden.'],
+      DRAGON:['Adeliger im Eigenfilm','Das einzige Fabelwesen im Raum.',['Charismatisch','Ehrgeizig (Applaus vorab)','Großzügig mit Tipps'],['Kritik = Verrat','Kunstpausen überall','Vergisst fremde Termine'],'Mehr Lob für andere.','Speaker mit 1 Folie, 3 Egos.'],
+      SNAKE:['Passiv-aggressives Orakel','Kennt dein Geheimnis und schweigt bis Freitag.',['Intuitiv','Gefasst','Eloquent'],['Antwortet nach 9 Stunden','Vergisst nie','Hasst Smalltalk'],'Begeisterung zeigen.','Berater für "Hab ich gesagt".'],
+      HORSE:['Bindungsflüchtling','Verspricht Horizont, flieht vorm Zahnarzt.',['Energiegeladen nachts','Ehrlich beim Gehen','Unabhängig'],['Projekte bei 78%','Routine = Strafe','3 Jahre Funkstille'],'Dienstagskalender.','Nomade auf Steckdosenjagd.'],
+      GOAT:['Ästhetisches Chaos','Gerührt von Wolken, ruiniert ohne Milch.',['Kreativ','Empathisch','Ästhetisch (6 Kerzen, 0 Batterien)'],['Shoppen als Therapie','Zuspruch für eine Mail','Wechselstimmung beim Brunch'],'Neonlicht & Fristen.','Art Director eines Moodboards.'],
+      MONKEY:['Chaos-Berater','Klug genug zur Lösung, gelangweilt genug für neues Chaos.',['Schlagfertig','Flexibel','Einfallsreich'],['Allergisch gegen Ernst','Zündelt & hasst Drama','Schlauheit ≠ Weisheit'],'Stille ohne WLAN.','Gruppenchat-Anstifter.'],
+      ROOSTER:['Lautes Excel','Korrigiert Grammatik und Lebenslauf.',['Pünktlich','Aufmerksam','Makellos (40 min casual)'],['Kritik als Liebe','Vergisst keine Tippfehler','Wundert sich über Abwehr'],'Zerknittert erscheinen.','Geistiger Hausmeister.'],
+      DOG:['Misstrauischer Heiliger','Treu nach 17 geheimen Moraltests.',['Loyal','Prinzipientreu','Beschützend'],['Erwartet das Schlimmste','Murrt über Unrecht','Misstraut Optimismus'],'Wirklich netter Nachbar.','Ein-Personen-Ethikrat.'],
+      PIG:['Luxus-Ermöglicher','Macht aus Besorgung ein Luxus-Essen plus Nickerchen.',['Herzlich','Angenehm','Ehrlich bei Brot'],['Grundgesetz "Gönn dir"','Glaubt Hype-Reviews','Komfort = Leistung'],'Schlechtes Restaurant.','Extra-Vorspeisen-Chef.']
+    }
+  };
+
+  /* 5 Elements Guide */
+  const ELEMENT_GUIDES = {
+    tr: {
+      WOOD: ['Sürekli yana doğru büyüyen hayalperest','Ağaç burçları büyüme, yaratıcılık ve idealizmle ilişkilendirilir. Yeni fikir üretmeye bayılırlar ama bazen kök salmayı unuturlar.',['Merhametli ve yaratıcı','Takım ruhu güçlü','Çabuk dağılıp fazla söz verebilir'],'Toprak gibi biraz sabitleş, tüm projeleri aynı gün başlatma.'],
+      FIRE: ['Tutku kılığına girmiş anlık dürtü','Ateş burçları cesur, enerjik ve dikkat çekicidir. Odaya girdikleri an fark edilirler ama sabırları kibrit çöpü kadar kısadır.',['Karizmatik ve öncü','Yüksek enerji ve tutku','Sabırsız ve çabuk parlayan'],'Su gibi derin nefes al; her kıvılcımı yangına çevirme.'],
+      EARTH: ['Daha iyi markalanmış inat','Toprak burçları pratik, güvenilir ve düzenlidir. Krizde ilk aranan kişilerdir ama fikirlerini değiştirmek kazma kürek ister.',['Sağlam ve güvenilir','Mantıklı planlayıcı','Değişime dirençli ve fazla tedbirli'],'Ağaç gibi esne; bazen akışına bırakmak felaket değil.'],
+      METAL: ['Yol sormaya alerjik kararlılık','Metal burçları disiplinli, hırslı ve keskin zekâlıdır. Kendi kurallarına bağlıdırlar; esnemeleri gerektiğinde gıcırdarlar.',['Azimli ve odaklı','Yüksek standartlar','Katı ve fazla eleştirel'],'Ateş gibi biraz yumuşa; her hata mahkeme konusu değil.'],
+      WATER: ['Olimpik derinlikte fazla düşünme','Su burçları sezgisel, empatik ve uyumludur. İnsanları hızla okurlar ama kendi kafalarının içinde senaryo yazmaya bayılırlar.',['Güçlü sezgi ve empati','İkna edici ve esnek','Aşırı düşünen ve kararsız'],'Metal gibi sınır çiz; herkesin derdini sırtlanmak zorunda değilsin.']
+    },
+    en: {
+      WOOD: ['Chronically growing laterally','Wood governs growth, creativity, and optimism. Full of fresh ideas—just forgets to finish the last three.',['Creative & compassionate','Strong team player','Overcommits easily'],'Borrow some Earth focus: finish one project before planting five more.'],
+      FIRE: ['Impulse disguised as passion','Fire brings charisma, courage, and instant volume. Lights up any room, though patience burns like a matchstick.',['Magnetic & decisive','High drive and passion','Impatient and reactive'],'Channel a bit of Water calm before hitting send.'],
+      EARTH: ['Stubborn with better branding','Earth symbolizes stability, practicality, and grit. First call in a crisis—last to change their mind.',['Dependable & grounded','Strong planner','Resistant to sudden change'],'Let a little Wood flexibility in; improvisation won\'t bite.'],
+      METAL: ['Allergic to asking for directions','Metal means discipline, ambition, and razor focus. Impressive standards, occasionally treats feedback like an audit.',['Driven & principled','Sharp high standards','Rigid and overly critical'],'Warm it up slightly—not every crooked frame needs a court hearing.'],
+      WATER: ['Overthinking at Olympic depth','Water fuels intuition, empathy, and persuasion. Reads rooms effortlessly, yet replays awkward texts at 2 AM.',['Deeply intuitive','Adaptable & eloquent','Indecisive & over-analytical'],'Borrow Metal boundaries; you don\'t have to absorb everyone\'s mood.']
+    },
+    es: {
+      WOOD: ['Soñador en expansión constante','La Madera representa crecimiento, creatividad e idealismo. Generan mil ideas y olvidan terminar tres.',['Empático y creativo','Bueno en equipo','Se dispersa fácil'],'Pisa Tierra y no empieces cinco proyectos el lunes.'],
+      FIRE: ['Impulso disfrazado de pasión','El Fuego aporta carisma, valor y drama. Iluminan la sala pero tienen paciencia de fósforo.',['Carismático y valiente','Energía contagiosa','Impaciente y explosivo'],'Respira como el Agua antes de responder en caliente.'],
+      EARTH: ['Terquedad con buen marketing','La Tierra simboliza estabilidad y lógica. Pilar del grupo, aunque cambiarlos de idea cuesta.',['Confiable y práctico','Sentido del orden','Resistente al cambio'],'Deja que algo de Madera te mueva fuera de la rutina.'],
+      METAL: ['Alérgico a pedir direcciones','El Metal es disciplina y foco cortante. Admirable hasta que critican cómo doblaste una toalla.',['Determinado y enfocado','Estándares altos','Rígido y perfeccionista'],'No todo en la vida es una auditoría.'],
+      WATER: ['Sobrepiensa a nivel olímpico','El Agua da intuición y empatía. Leen rápido, pero se ahogan en mensajes sin responder.',['Muy intuitivo','Flexible y persuasivo','Indeciso'],'Pon límites claros como el Metal.']
+    },
+    de: {
+      WOOD: ['Träumer mit Dauer-Wachstum','Holz steht für Wachstum, Ideen und Idealismus. Kreativ ohne Ende – nur die Fertigstellung hängt manchmal.',['Kreativ & mitfühlend','Stark im Team','Verzettelt sich gern'],'Erst ein Projekt beenden, dann das nächste starten.'],
+      FIRE: ['Impulsivität im Leidenschafts-Kostüm','Feuer bringt Charisma, Mut und sofortige Aufmerksamkeit – mit Streichholz-Geduld.',['Charismatisch & mutig','Antreibende Energie','Ungeduldig und hitzig'],'Etwas Wasser-Ruhe hilft vor der schnellen Antwort.'],
+      EARTH: ['Sturheit mit gutem Branding','Erde bedeutet Stabilität, Vernunft und Ausdauer. In Krisen Gold wert, bei Änderungen Granit.',['Zuverlässig & pragmatisch','Strukturiert','Misstraut Wechseln'],'Etwas Holz-Flexibilität schadet nicht.'],
+      METAL: ['Allergisch gegen Nachfragen','Metall steht für Disziplin und scharfen Blick. Klar, manchmal zu hart im Ton.',['Zielstrebig','Hohe Maßstäbe','Streng & kritisch'],'Etwas Wärme schadet nicht; nicht jeder Fehler ist ein Audit.'],
+      WATER: ['Olympia-Niveau im Grübeln','Wasser bringt Intuition und Empathie. Durchschaut andere sofort, grübelt nachts zu viel.',['Intuitiv & empathisch','Überzeugend','Unentschlossen'],'Zieh Metall-klare Grenzen.']
+    }
+  };
+
+  /* Personalized Element Flavors */
+  const ELEMENT_FLAVORS = {
+    tr: {
+      WOOD: 'Ağaç elementinin de katkısıyla sürekli yeni dallar açıp her şeye "bu sefer kesin bitiriyorum" diye başlıyorsun; ama masandaki yarım kalan planlar küçük bir orman kurmaya yetiyor. İdealizmin takdire şayan, gerçekçilikle arandaki mesafe ise bazen kıtalar arası uçuş gerektiriyor.',
+      FIRE: 'Üzerine Ateş elementi de eklenince sabır süren kibrit çöpünden kısa oluyor. Odaya girdiğin an enerji yükseliyor, tartışma çıkınca ise itfaiyeyi aramak kimsenin aklına gelmeden ortalık ısınıyor. "Ben sadece dürüstüm" cümlesini kalkan gibi kullanıp sonra insanların neden sustuğuna şaşırıyorsun.',
+      EARTH: 'Toprak elementi sana güvenilirlik vermiş ama yanında beton gibi bir inat da hediye etmiş. Planın beş milim şaşsa yüzünde küçük bir devlet krizi beliriyor. Mantıklısın, sağlamsın; yine de fikrini değiştirmek için bazen noter onaylı dilekçe ve üç mevsim beklemek gerekiyor.',
+      METAL: 'Metal elementiyle birleşince standartların gökdelen katına çıkmış. Her eğri tabloyu, her geç kalan mesajı ve her küçük mantık hatasını anında tespit eden bir iç denetçin var. Disiplinin etkileyici ama insanlar seninle sohbet ederken arada sınava girmiş gibi terliyor.',
+      WATER: 'Su elementi sezgilerini keskinleştirmiş, ama beyninin arka planında da hiç kapanmayan 47 sekme açmış. Herkesin söylemediğini bile duyduğunu sanıp gece saat 02:30\'da üç ay önceki bir cümleyi yeniden analiz ediyorsun. Empatin güçlü, fakat başkasının dramını ücretsiz üstlenmekte üstüne yok.'
+    },
+    en: {
+      WOOD: 'With Wood layered on top, you keep sprouting brand-new plans while the last five politely gather dust. Your optimism is refreshing; your relationship with finishing dates is purely long-distance.',
+      FIRE: 'Add Fire to the mix and your patience shrinks to matchstick length. You light up every room immediately—and occasionally torch the group chat before anyone checks the smoke alarm.',
+      EARTH: 'Earth hands you rock-solid reliability along with a streak of stubbornness that could outlast a glacier. You thrive on order and quietly judge spontaneous plans made after 6 PM.',
+      METAL: 'Metal sharpens your standards to surgical precision. You notice crooked frames, sloppy texts, and weak logic instantly—friends occasionally feel like they\'re passing a surprise inspection.',
+      WATER: 'Water boosts your intuition while secretly opening 47 background tabs in your brain. You read rooms effortlessly, then replay a slightly awkward sentence from three months ago at 2:30 AM.'
+    },
+    es: {
+      WOOD: 'Con Madera encima, abres mil proyectos nuevos mientras los anteriores siguen esperando milagros. Tu relación con las fechas límite es estrictamente a distancia.',
+      FIRE: 'El Fuego reduce tu paciencia al tamaño de un fósforo. Iluminas el lugar al entrar y a veces incendias el chat grupal antes de leer completo.',
+      EARTH: 'La Tierra te da estabilidad real junto con una terquedad digna de monumento. Adoras el orden y miras con sospecha cualquier plan después de las 6 PM.',
+      METAL: 'El Metal afila tus estándares al nivel de auditoría internacional. Detectas cuadros chuecos y excusas flojas en segundos.',
+      WATER: 'El Agua dispara tu intuición pero deja 47 pestañas abiertas en tu mente. Repasas a las 2:30 AM una frase incómoda de hace tres meses.'
+    },
+    de: {
+      WOOD: 'Mit Holz obendrauf startest du ständig neue Äste, während alte Pläne verstauben. Dein Verhältnis zu Abgabeterminen ist eher locker.',
+      FIRE: 'Feuer schrumpft deine Geduld auf Streichholzlänge. Du erhellst jeden Raum und zündest den Gruppenchat manchmal zu früh an.',
+      EARTH: 'Erde schenkt Verlässlichkeit plus Gletscher-Sturheit. Spontanpläne nach 18 Uhr wirken auf dich verdächtig.',
+      METAL: 'Metall schärft deine Maßstäbe auf Prüfungsniveau. Manchmal wirkt ein Kaffee mit dir wie ein Audit.',
+      WATER: 'Wasser stärkt deine Intuition, öffnet im Kopf aber 47 Tabs. Um 2:30 Uhr analysierst du noch alte Nebensätze.'
+    }
+  };
+
+  /* Infamous Historical Figures (mathematically verified post-Lunar-New-Year birth years) */
+  const INFAMOUS = [
+    { name:'Silvio Berlusconi', year:1936, sign:'RAT', el:'FIRE', era:{tr:'İtalya Başbakanı & Medya Baronu',en:'Italian PM & Media Mogul',es:'Ex primer ministro',de:'Ex-Premier & Medienmogul'},
+      bad:{tr:'Vergi kaçakçılığı davaları, bitmeyen skandalları ve devlet işini kişisel şova çevirmesiyle tarihe geçti.',en:'Infamous for tax fraud convictions, relentless scandals, and turning politics into a tabloid spectacle.',es:'Famoso por fraude fiscal, escándalos y convertir la política en espectáculo.',de:'Berüchtigt für Steuerbetrug, Skandale und Politik als Boulevard-Show.'},
+      link:{tr:'İkiniz de kuralların esnek olduğunu düşünüp yakalanana kadar masum gülümsüyorsunuz.',en:'Both treat rules as loose suggestions and smile until someone checks receipts.',es:'Ambos tratan las reglas como sugerencias hasta que revisan recibos.',de:'Beide sehen Regeln als Tipps, bis jemand nachrechnet.'}},
+    { name:'Frank Abagnale Jr.', year:1948, sign:'RAT', el:'EARTH', era:{tr:'Meşhur Dolandırıcı',en:'Notorious Con Artist',es:'Famoso estafador',de:'Berüchtigter Hochstapler'},
+      bad:{tr:'Sahte çekler ve pilot, doktor, avukat kılığına girerek yaptığı aldatmacalarla ün saldı.',en:'Forged checks and impersonated pilots, doctors, and lawyers across continents.',es:'Falsificó cheques y se hizo pasar por piloto, médico y abogado.',de:'Fälschte Schecks und spielte Pilot, Arzt und Anwalt.'},
+      link:{tr:'Sırf özgüvenli göründüğün için bilmediğin toplantılarda bile uzman sanılıyorsun.',en:'Winging meetings with enough confidence that nobody asks for credentials.',es:'Improvisas con tanta seguridad que nadie pide credenciales.',de:'Du improvisierst so sicher, dass niemand nachfragt.'}},
+    { name:'Napoleon Bonaparte', year:1769, sign:'OX', el:'EARTH', era:{tr:'Fransa İmparatoru',en:'Emperor of the French',es:'Emperador de Francia',de:'Kaiser der Franzosen'},
+      bad:{tr:'Durmayı bilmeyen hırsıyla yarım kıtayı ateşe verdi; kış öncesi Rusya\'ya girerek tarihin en meşhur inadına imza attı.',en:'Let stubbornness consume Europe—culminating in invading Russia right before winter.',es:'Su terquedad arrasó media Europa y terminó invadiendo Rusia antes del invierno.',de:'Unbändige Sturheit gipfelte im Russlandfeldzug vor dem Winter.'},
+      link:{tr:'Yanlış yolda olsan bile "geri dönmek zayıflıktır" deyip sonuna kadar gitmen birebir aynı enerji.',en:'Continuing into obvious disaster because turning around feels embarrassing.',es:'Seguir al desastre solo porque devolverse da vergüenza.',de:'Stur weiterrennen, weil Umdrehen peinlich wäre.'}},
+    { name:'Margaret Thatcher', year:1925, sign:'OX', el:'WOOD', era:{tr:'"Demir Leydi" — Eski İngiltere Başbakanı',en:'"Iron Lady" — Former UK PM',es:'La "Dama de Hierro"',de:'Die "Eiserne Lady"'},
+      bad:{tr:'Sert politikaları ve geri adım atmayan tavrıyla bir ülkeyi ikiye böldü.',en:'Polarized a nation with uncompromising policies and refusing to turn back.',es:'Dividió a un país entero con su negativa a dar marcha atrás.',de:'Spaltete eine Nation mit unnachgiebiger Härte.'},
+      link:{tr:'Tartışma uzayınca "ben fikrimi değiştirmem" moduna kilitlenmen çok tanıdık.',en:'Crossing your arms and declaring the debate closed runs in the sign.',es:'Cruzar los brazos y cerrar el debate corre en tu signo.',de:'Arme verschränken und die Debatte beenden liegt im Zeichen.'}},
+    { name:'Bernie Madoff', year:1938, sign:'TIGER', el:'EARTH', era:{tr:'65 Milyar Dolarlık Ponzi Dolandırıcısı',en:'Record $65B Ponzi Schemer',es:'Mayor estafador Ponzi',de:'Größter Ponzi-Betrüger'},
+      bad:{tr:'Tarihin en büyük saadet zincirini kurup binlerce kişinin birikimini batırdı.',en:'Ran the largest Ponzi scheme in history behind effortless authority.',es:'Ejecutó el mayor esquema Ponzi de la historia.',de:'Betrieb das größte Schneeballsystem der Geschichte.'},
+      link:{tr:'Büyük konuşup detayları sonra çözmeye çalışma huyun neyse ki çok daha küçük ölçekli.',en:'Thankfully your "total control" bluff runs on a smaller budget.',es:'Por suerte tu bluff de control total es a menor escala.',de:'Zum Glück läuft dein "Alles im Griff"-Bluff kleiner.'}},
+    { name:'Fidel Castro', year:1926, sign:'TIGER', el:'FIRE', era:{tr:'Küba Devrim Lideri',en:'Cuban Leader',es:'Líder cubano',de:'Kubanischer Machthaber'},
+      bad:{tr:'Saatlerce süren konuşmaları ve eleştiriye kapalı sert yönetimiyle dünyayı ikiye böldü.',en:'Five decades of marathon speeches, censorship, and zero dissent.',es:'Décadas de discursos eternos, censura y cero crítica.',de:'Jahrzehnte mit Marathon-Reden, Zensur und null Kritik.'},
+      link:{tr:'Kısa bir konuyu 40 dakikalık ses kaydına çevirme ihtimaliniz birebir aynı.',en:'Turning a quick point into a four-hour monologue is classic Fire Tiger.',es:'Convertir un punto breve en monólogo eterno es muy Tigre de Fuego.',de:'Aus einem kurzen Punkt einen Monolog machen ist Feuer-Tiger.'}},
+    { name:'Frank Sinatra', year:1915, sign:'RABBIT', el:'WOOD', era:{tr:'Karanlık İlişkili İkon',en:'Icon With Notorious Temper',es:'Ícono de mal carácter',de:'Ikone mit Temperament'},
+      bad:{tr:'Şaibeli mafya bağlantıları, kindarlığı ve gazetecilerle kavgalarıyla manşetlerden inmedi.',en:'Paired legendary voice with mob ties and explosive grudges.',es:'Voz legendaria junto a vínculos mafiosos y rencores eternos.',de:'Legendäre Stimme, Mafia-Kontakte und Nachtragendsein.'},
+      link:{tr:'Zarif görünürken kırıldığı kişiyi sessizce ve kalıcı olarak silmesi birebir.',en:'Polite until you cross one invisible line—then banished forever.',es:'Educado hasta cruzar una línea invisible; luego vetado.',de:'Höflich bis zur unsichtbaren Linie – dann Funkstille.'}},
+    { name:'Rafael Trujillo', year:1891, sign:'RABBIT', el:'METAL', era:{tr:'Dominik Cumhuriyeti Diktatörü',en:'Dominican Dictator',es:'Dictador dominicano',de:'Dominikanischer Diktator'},
+      bad:{tr:'Aşırı kibriyle başkente bile kendi adını veren sert bir rejim kurdu.',en:'Brutal regime steeped in ego—even renamed the capital after himself.',es:'Régimen brutal donde renombró hasta la capital con su nombre.',de:'Grausames Regime – benannte die Hauptstadt nach sich.'},
+      link:{tr:'Nazik görünümün altında sanılandan katı bir kontrol isteği saklı olabiliyor.',en:'Beneath the polite Rabbit exterior hides a strict appetite for control.',es:'Bajo la apariencia educada se esconde deseo de control.',de:'Unter der höflichen Fassade steckt Kontrollwille.'}},
+    { name:'Salvador Dalí', year:1904, sign:'DRAGON', el:'WOOD', era:{tr:'Eksantrik & Tartışmalı Ressam',en:'Controversial Painter',es:'Pintor excéntrico y polémico',de:'Umstrittener Maler'},
+      bad:{tr:'Ölçüsüz kibri, para tutkusu ve otoriter rejimlere yakınlığıyla çok tepki çekti.',en:'Staggering ego, cash obsession, and cozy ties to dictators.',es:'Ego enorme, obsesión por dinero y cercanía a dictadores.',de:'Riesiges Ego, Geldgier und fragwürdige Sympathien.'},
+      link:{tr:'Sıradan olmayı kişisel hakaret sayıp her odaya sahne gibi girmeniz ortak.',en:'Treating subtlety like an insult and entering rooms as theater.',es:'Entrar a cada cuarto como un evento teatral es muy Dragón.',de:'Jeden Raum wie eine Bühne betreten ist purer Drache.'}},
+    { name:'Sigmund Freud', year:1856, sign:'DRAGON', el:'FIRE', era:{tr:'Tartışmalı Psikanaliz Kurucusu',en:'Controversial Psychoanalyst',es:'Psicoanalista polémico',de:'Umstrittener Psychoanalytiker'},
+      bad:{tr:'Eleştiren öğrencilerini dışlayan dogmatik tavrı ve dev egosuyla meslektaşlarını bıktırdı.',en:'Excommunicated disagreeing disciples and pushed ego-driven theories.',es:'Expulsaba a todo discípulo que discrepara con él.',de:'Schloss jeden Schüler aus, der widersprach.'},
+      link:{tr:'Hafif bir itirazda "beni anlamıyorlar" savunmasına geçmeniz tıpatıp aynı.',en:'Gentle disagreement instantly means the other person "doesn\'t get it."',es:'Una crítica leve y concluyes que el otro "no entiende nada".',de:'Bei leiser Kritik heißt es sofort, der andere "versteht es nicht".'}},
+    { name:'John Gotti', year:1940, sign:'DRAGON', el:'METAL', era:{tr:'"Teflon Don" — Mafya Lideri',en:'"Teflon Don" Mob Boss',es:'Jefe mafioso',de:'Mafia-Boss'},
+      bad:{tr:'Gösteriş sevdası ve kameralara poz verme takıntısı kendi sonunu hazırladı.',en:'Crime boss whose vanity and love of cameras helped convict him.',es:'Su vanidad y amor por las cámaras ayudaron a hundirlo.',de:'Seine Eitelkeit vor Kameras brachte ihn zu Fall.'},
+      link:{tr:'Büyük planını sırf etkileyici görünmek için erken anlatmamaya dikkat.',en:'Don\'t announce your master plan just to watch people look impressed.',es:'No anuncies tu plan maestro solo para impresionar.',de:'Verrat den Plan nicht nur für staunende Gesichter.'}},
+    { name:'Giacomo Casanova', year:1725, sign:'SNAKE', el:'WOOD', era:{tr:'Kumarbaz & Dolandırıcı',en:'Con Man & Gambler',es:'Estafador y seductor',de:'Hochstapler & Spieler'},
+      bad:{tr:'Borçları, sahte kimlikleri ve skandallarıyla sürgün sürgün gezdi.',en:'Trail of debts, fake titles, scams, and scandalized cities.',es:'Dejó deudas, títulos falsos y escándalos por toda Europa.',de:'Hinterließ Schulden, falsche Titel und Skandale.'},
+      link:{tr:'Kendi yarattığın karmaşadan karizmayla sıyrılma yeteneğiniz ortak.',en:'Talking smoothly out of messy situations you definitely caused.',es:'Salir con elegancia de líos que tú creaste.',de:'Sich elegant aus eigenem Chaos herausreden.'}},
+    { name:'Pablo Picasso', year:1881, sign:'SNAKE', el:'METAL', era:{tr:'Acımasız Kişilikli Ressam',en:'Brilliant Yet Cruel Artist',es:'Genio de trato cruel',de:'Brillanter, grausamer Künstler'},
+      bad:{tr:'Dehasının gölgesinde özel hayatında bencil ve manipülatif davranışlarıyla eleştiriliyor.',en:'Revolutionized art yet widely condemned for personal cruelty and ego.',es:'Celebrado por su arte, criticado por su ego y manipulación.',de:'Für Kunst gefeiert, privat für Egoismus berüchtigt.'},
+      link:{tr:'Zekâyı soğuk bir mesafenin arkasına saklama eğilimine dikkat.',en:'Using brilliance as an excuse to stay emotionally unreachable.',es:'Usar talento como excusa para ser inaccesible.',de:'Intelligenz als Ausrede für emotionale Kälte.'}},
+    { name:'Charles Ponzi', year:1882, sign:'HORSE', el:'WATER', era:{tr:'Saadet Zincirinin İsim Babası',en:'Namesake of the Ponzi Scheme',es:'Creador del esquema Ponzi',de:'Namensgeber Ponzi-Schema'},
+      bad:{tr:'Soyadı dünya sözlüğüne dolandırıcılık terimi olarak girdi.',en:'Defrauded investors so boldly his name became the literal word for it.',es:'Defraudó tan descaradamente que su apellido nombra la estafa.',de:'Sein Nachname bezeichnet heute diese Betrugsform.'},
+      link:{tr:'Parlak bir kestirme yol görünce matematiği sormadan gaza basmak birebir.',en:'Falling for a shiny shortcut before checking if math agrees.',es:'Enamorarte de un atajo sin revisar matemáticas.',de:'Sich in Abkürzungen verlieben ohne nachzurechnen.'}},
+    { name:'P. T. Barnum', year:1810, sign:'HORSE', el:'METAL', era:{tr:'Aldatmacalar & Şov Kralı',en:'King of Hoaxes & Hype',es:'Rey de engaños y show',de:'König der Schwindel'},
+      bad:{tr:'Kalabalıkları abartılı yalanlar ve sahte hikâyelerle ikna etmesiyle ünlendi.',en:'Made a fortune peddling theatrical hoaxes and shameless hype.',es:'Hizo fortuna vendiendo engaños teatrales y exageraciones.',de:'Verdiente ein Vermögen mit dreisten Schwindeln.'},
+      link:{tr:'Sıradan bir işi bile gişe rekoru film fragmanı gibi anlatıyorsun.',en:'Turning a Tuesday errand into a blockbuster legend.',es:'Convertir un trámite en leyenda de taquilla.',de:'Aus einem Dienstag ein Blockbuster-Drama machen.'}},
+    { name:'Adam Neumann', year:1979, sign:'GOAT', el:'EARTH', era:{tr:'WeWork Çöküşünün Kurucusu',en:'WeWork Meltdown Founder',es:'Fundador de WeWork',de:'WeWork-Gründer'},
+      bad:{tr:'Abartılı sunumlarla milyarlar toplayıp şirketi çöküşe sürükledi.',en:'Sold spiritual office hype for billions and steered WeWork off a cliff.',es:'Vendió humo inmobiliario por miles de millones.',de:'Verkaufte Büro-Hype für Milliarden und crashte.'},
+      link:{tr:'Sıradan bir işi "kozmik enerji değişimi" diye pazarlama yeteneğiniz ortak.',en:'Packaging ordinary tasks as cosmic vibe shifts is pure Goat.',es:'Empaquetar trámites como revolución cósmica.',de:'Normale Jobs als kosmische Bewegung verkaufen.'}},
+    { name:'Rupert Murdoch', year:1931, sign:'GOAT', el:'METAL', era:{tr:'Skandallı Medya Baronu',en:'Controversial Media Baron',es:'Barón mediático polémico',de:'Umstrittener Medienmogul'},
+      bad:{tr:'Sansasyonel habercilik ve telefon dinleme skandallarıyla sürekli eleştiriliyor.',en:'Global tabloid empire shadowed by phone-hacking scandals.',es:'Imperio sensacionalista lleno de escándalos.',de:'Boulevard-Imperium voller Abhörskandale.'},
+      link:{tr:'Dramatik başlık sevdan şimdilik sadece grup sohbetinde kalsın.',en:'Keep your dramatic headlines inside the group chat.',es:'Quédate haciendo titulares solo en tu grupo.',de:'Bleib bei Überschriften im Gruppenchat.'}},
+    { name:'Sam Bankman-Fried', year:1992, sign:'MONKEY', el:'WATER', era:{tr:'FTX Kripto Çöküşü',en:'FTX Crypto Collapse',es:'Colapso FTX',de:'FTX-Krypto-Absturz'},
+      bad:{tr:'Dahi çocuk imajıyla milyarlarca dolarlık müşteri parasını kaybetti.',en:'Quirky math vibes while misusing billions in customer funds.',es:'Aparentó ser genio mientras malversaba miles de millones.',de:'Spielte das Mathe-Genie und versenkte Milliarden.'},
+      link:{tr:'"Sonra hesaplarım" rahatlığı muhasebeye karşı hep kaybeder.',en:'"I\'ll figure out the math later" ages poorly.',es:'"Luego cuadramos números" envejece muy mal.',de:'"Zahlen klär ich später" funktioniert schlecht.'}},
+    { name:'Emperor Caligula', year:12, sign:'MONKEY', el:'WATER', era:{tr:'Roma\'nın Kaotik İmparatoru',en:'Chaotic Roman Emperor',es:'Emperador romano caótico',de:'Chaotischer Kaiser'},
+      bad:{tr:'Hazineyi tüketmesi ve atını senatör yapmaya kadar varan kaprisleriyle ünlü.',en:'Bankrupted Rome and allegedly plotted to make his horse a consul.',es:'Vació el tesoro y quiso nombrar cónsul a su caballo.',de:'Leerte die Kasse und plante sein Pferd als Konsul.'},
+      link:{tr:'Canın sıkılınca "komik olur" deyip ortalığı karıştırma dürtüsünün uç hâli.',en:'Doing chaotic things purely "because it\'d be funny."',es:'Hacer locuras solo "porque sería gracioso".',de:'Chaos stiften, "weil es lustig wäre".'}},
+    { name:'Emperor Nero', year:37, sign:'ROOSTER', el:'FIRE', era:{tr:'Roma\'nın Gösterişçi İmparatoru',en:'Infamous Roman Emperor',es:'Emperador romano',de:'Berüchtigter Kaiser'},
+      bad:{tr:'Aşırı kibri ve "Roma yanarken şarkı söyledi" efsanesiyle tarihin en sorunlu liderlerinden.',en:'Towering vanity and allegedly performing while Rome burned.',es:'Vanidad extrema y cantar mientras Roma ardía.',de:'Eitelkeit und Singen, während Rom brannte.'},
+      link:{tr:'Kriz anında bile önce kendi performansının alkışlanmasını beklemeye dikkat.',en:'Critiquing the acoustics during an active crisis is Fire Rooster.',es:'Criticar la acústica en plena crisis es Gallo de Fuego.',de:'In der Krise die Akustik kritisieren ist Feuer-Hahn.'}},
+    { name:'Catherine the Great', year:1729, sign:'ROOSTER', el:'EARTH', era:{tr:'Tahtı Ele Geçiren Çariçe',en:'Empress Who Seized Power',es:'Emperatriz implacable',de:'Ehrgeizige Zarin'},
+      bad:{tr:'Taht için kocasını devirdi ve sert serflik düzenini sürdürdü.',en:'Overthrew her husband for power and entrenched harsh serfdom.',es:'Derrocó a su marido y sostuvo un sistema severo.',de:'Stürzte ihren Mann und festigte harte Macht.'},
+      link:{tr:'"Tamam, ben devralıyorum" içgüdün birebir.',en:'"Fine, I\'ll run this properly myself" is your reflex.',es:'"Bueno, tomo el mando yo" es tu instinto.',de:'"Gut, dann übernehme ich selbst" ist dein Reflex.'}},
+    { name:'King John of England', year:1166, sign:'DOG', el:'FIRE', era:{tr:'En Sevilmeyen İngiltere Kralı',en:'England\'s Worst-PR Monarch',es:'Rey más impopular',de:'Unbeliebtester König'},
+      bad:{tr:'Geçimsizliği yüzünden baronlar isyan edip ona zorla Magna Carta\'yı imzalattı.',en:'So bad with allies that barons forced Magna Carta onto his desk.',es:'Tan difícil que le obligaron a firmar la Carta Magna.',de:'Verprellte alle bis zur erzwungenen Magna Carta.'},
+      link:{tr:'Herkesin sana karşı olduğunu düşünmeden önce kahvaltı yap.',en:'Stop assuming everyone is plotting before breakfast.',es:'No asumas conspiraciones antes del desayuno.',de:'Nicht überall Verschwörungen vor dem Frühstück wittern.'}},
+    { name:'Tonya Harding', year:1970, sign:'DOG', el:'METAL', era:{tr:'1994 Olimpiyat Skandalı',en:'1994 Skating Scandal',es:'Escándalo de 1994',de:'Skandal-Figur 1994'},
+      bad:{tr:'Rakibine yönelik saldırı skandalı yüzünden spordan ömür boyu men edildi.',en:'Banned for life after the 1994 rival attack plot.',es:'Expulsada de por vida tras el ataque a su rival.',de:'Nach dem Angriffsskandal lebenslang gesperrt.'},
+      link:{tr:'Haksızlığa uğrayınca öfke ibrenin anında kırmızıya vurması tanıdık.',en:'Turning mild rivalry into a full courtroom drama.',es:'Volver una rivalidad en juicio dramático.',de:'Rivalität sofort zum Gerichtsdrama machen.'}},
+    { name:'King Henry VIII', year:1491, sign:'PIG', el:'METAL', era:{tr:'Altı Evlilik & Kaprisler',en:'Six Wives & Royal Tantrums',es:'Seis esposas y caprichos',de:'Sechs Ehefrauen'},
+      bad:{tr:'Sırf istediğini almak için koca bir kiliseden ayrıldı ve altı evlilik yaptı.',en:'Split a church for a divorce and burned through six wives.',es:'Dividió una iglesia por un divorcio y tuvo seis esposas.',de:'Spaltete eine Kirche für eine Scheidung.'},
+      link:{tr:'"Ben bunu hak ettim" duygusunu devlet krizine çevirmemeye çalış.',en:'Turning "treat yourself" into a constitutional crisis.',es:'Convertir "me lo merezco" en crisis.',de:'"Gönn dir" zur Staatskrise machen.'}},
+    { name:'Marie Antoinette', year:1755, sign:'PIG', el:'WOOD', era:{tr:'Versay\'ın Savurgan Kraliçesi',en:'Queen of Lavish Excess',es:'Reina del derroche',de:'Königin des Luxus'},
+      bad:{tr:'Halk yokluk çekerken saray partileri ve bitmeyen harcamalarıyla öfke sembolü oldu.',en:'Poster child for oblivious luxury and terrible public timing.',es:'Símbolo del lujo desconectado y el derroche.',de:'Symbol für abgehobenen Luxus.'},
+      link:{tr:'Bakiye kontrolünden iki gün sonra hâlâ lüks kahve söylemen modern devam filmi.',en:'Fancy brunch two days after checking your balance.',es:'Brunch caro dos días tras mirar tu saldo.',de:'Schick brunchen zwei Tage nach Kontostand-Schock.'}},
+    { name:'Martin Shkreli', year:1983, sign:'PIG', el:'WATER', era:{tr:'"Pharma Bro" İlaç Skandalı',en:'"Pharma Bro" Villain',es:'El villano "Pharma Bro"',de:'Der "Pharma Bro"'},
+      bad:{tr:'Hayati bir ilacın fiyatını katlayıp eleştirilere gülerek tepki çekti.',en:'Hiked a life-saving drug price overnight and smirked.',es:'Subió un medicamento vital y se burló.',de:'Verteuerte ein Medikament massiv und grinste.'},
+      link:{tr:'Pişkin bir gülümseme kötü bir kararı asla kurtarmaz.',en:'A smug smirk never rescues a terrible decision.',es:'Una sonrisa cínica no salva una mala decisión.',de:'Ein Grinsen rettet keine miese Entscheidung.'}}
+  ];
+
+  /* 620 UNIQUE SARCASTIC FORTUNE COOKIES PER LANGUAGE (20 standalone + 6×10×10 = 620) */
+  const COOKIE_DECKS = {
+    tr: {
+      standalone: [
+        'Yakında çok uzaklara gideceksin: koltuğun öbür ucuna.',
+        'Yardım yolda ama maalesef gelen kutunda takıldı.',
+        'Talih yüzüne gülüyor; maalesef alaycı bir gülümseme.',
+        'Mantıklı düşünmene sadece tek bir şekerleme kaldı.',
+        'Şanslı sayıların: 0, 0 ve bu gece kaçırdığın uyku saatleri.',
+        'Bir işaret bekleme. İşte bu ortalama kurabiye o işaret.',
+        'Tünelin ucundaki ışık, gece 2\'de yüzüne vuran telefon ekranın.',
+        'Sabır bir erdemdir. Senin deneme sürümün bu akşam bitiyor.',
+        'Ağız kapalı kalırsa dipnot da birikmez. Bugün erken çevrimdışı ol.',
+        'Erken kalkan kuş kurdu kapar ama bütün gün uykusuz gezer.',
+        'En büyük gücün iyimserliğin, en büyük hobin matematiği görmezden gelmek.',
+        'İyi haber yolda; arkasından küçük bir hizmet bedeli de gelebilir.',
+        'Biri senin hakkında çok iyi düşünüyor. Muhtemelen tost isteyen bir köpek.',
+        'Bugünkü kestirme yol tam 22 dakika daha uzun sürecek.',
+        'Uçak inince alkışlayanlardan uzak dur; biri olmaya da niyetlenme.',
+        'Akıllı insan hatalarından ders alır. Sen onları plak gibi koleksiyon yapıyorsun.',
+        'Büyük bir macera telefon şarjın yüzde 4\'e düşünce başlayacak.',
+        'Sürece güven; ama önce süreci kafana göre doğaçlama bozmayı bırak.',
+        'Cesaret kazanana şans getirir; su içmekse hayatta kalana.',
+        'Bu kurabiyenin kalorisi az, ama taşıdığı gerçeklik epey ağır.'
+      ],
+      cats: [
+        [['Yakında biri enerjini fark edecek.','Aşk kapını çalmak üzere.','Eski bir mesaj yeniden gündeme gelebilir.','Bugün sosyal çevrende ilginç bir sessizlik var.','Grup sohbetinde gizli bir hayranın bulunuyor.','Yeni tanışacağın biri seni dikkatle dinliyor.','Flört konusunda bugün yıldızlar hafifçe şaşkın.','Birinin gözünde hâlâ çok gizemlisin.','Akraba buluşmasında sürpriz bir soru yolda.','Kalbini açmak için doğru zaman yaklaşıyor.'],
+         ['Neyse ki henüz atıştırmalık yeme tarzını görmedi.','Muhtemelen zil yerine sessiz bildirim gönderecek.','Cevap yazmadan önce üç derin nefes ve bir çay al.','Herkes birbirinin görüldü saatini hesaplamakla meşgul.','Sadece şarj aletini ödünç almayı planlıyor olabilir.','Aslında tek amacı telefon ekranına gizlice bakmak.','Bunu mem göndererek çözmeye çalışman sayılmaz.','Çünkü üç gündür mesajlara sadece başparmak emojisi atıyorsun.','Kibarca gülümse ve su bardağına yoğunlaş.','Önce kendi kafandaki beş hayali tartışmayı bitirsen iyi olur.']],
+        [['Kariyerinde yeni bir sayfa açılıyor.','Bugünkü toplantı beklenenden uzun sürebilir.','Patronun senin esnekliğine hayran kalmış.','Masaüstünde seni bekleyen önemli bir dosya var.','E-posta kutunda kaderini değiştirecek bir başlık duruyor.','Bugün ofiste gizli bir övgü alabilirsin.','Kısa bir mola fikrin harika görünüyor.','Ekip çalışmasında parlayacağın bir gün geliyor.','Verimlilik grafiklerin yukarı doğru kıpırdıyor.','Yeni bir proje teklifi kapının arkasında bekliyor.'],
+         ['Muhtemelen önceki sayfayı hiç okumadığın için şaşkın.','Bir e-postayla bitebilecek konu üçüncü slaytı gördü.','Bu genelde "haftaya iki işi daha üstüne yıkacağız" demektir.','Adı hâlâ "son_hali_gercekten_son_2.pdf" olarak kayıtlı.','Açtığında yine anket doldurmanı isteyecekler.','Ardından minik bir ek görev de tabağa konacak.','Tebrikler, iki saatlik sohbetin ilk dakikasını tamamladın.','Herkes kendi işini sessizce sana devretmeye hazırlanıyor.','Bu veriye kahve bardağının yarısı dahil değil.','Bütçe onaylanmazsa tüm alkışlar senin olacak.']],
+        [['Beklenmedik bir kazanç kapıda olabilir.','Cüzdanın bugün sessiz bir iç çekiş attı.','İndirim bildirimi gözlerine göz kırpıyor.','Aylık bütçe planın oldukça cesur duruyor.','Ücretsiz kargo sınırına çok yaklaştın.','Bugün finansal sezgin epey yüksek.','Kayıp bir para yeniden karşına çıkabilir.','Alışveriş sepetin seninle derin bir bağ kurdu.','Yatırım konusunda yeni bir fikir aklına gelecek.','Tasarruf hedefin gerçekten takdire şayan.'],
+         ['Büyük ihtimalle geçen kıştan kalan mont cebindeki bozukluk.','Banka uygulamasını yemekten önce açmasan daha iyi.','Yüzde 10 indirim için ihtiyacın olmayan üç şey alma.','Akşam dokuzdaki yemek siparişiyle büyük sınavı verecek.','Ama onu aşmak için gereksiz bir mum eklemek bedava değil.','Maalesef sepetindeki üçüncü kupa buna pek katılmıyor.','Ufak bir detay: kendi cüzdanında unuttuğun bir fişin yanında.','İlişkiniz ödeme adımına kadar mükemmel görünüyor.','Sadece uygulamadaki rastgele yorumlara göre karar verme.','Bir kahve daha içmezsen yaklaşık 2048 yılında ev alırsın.']],
+        [['Bu gece erken uyuma planın çok etkileyici.','Yeni bir spor rutini başlamak üzere.','Günde sekiz bardak su hedefin gündemde.','Ekran süresi raporun yakında yayınlanıyor.','Dolaptaki sağlıklı sebzeler sana bakıyor.','Sabah alarmın seninle yeni bir mücadele başlatacak.','Bugün kendini yenilemek için ideal bir gün.','Odandaki sandalye yeni bir görev üstlenmiş.','Kafandaki dev yapılacaklar listesi hazır bekliyor.','Zihnini boşaltmak için kısa bir yürüyüş öneriliyor.'],
+         ['Gece saat ikide belgesel açana kadar gayet inandırıcı.','Spor çantası şimdiden kapının arkasında emekliliğe ayrıldı.','İçtiğin üçüncü kahve teknik olarak su sayılmıyor.','Mümkünse başkalarının görmediği bir köşede aç.','Onları kurtarmak için artık sadece çorba şansı kaldı.','Erteleme tuşu yine altın madalyayı kaptı.','Bunun için önce saç kahkülünü kendi başına kesme.','Ne dolap kadar düzenli ne yer kadar dürüst.','İlk maddeyi "liste hazırla" yazarak puan kazanmışsın.','Mutfaktan salona yürümek sayılacaksa rekor senin.']],
+        [['Yıldızlar bugün senin lehine dizildi.','Kadim bilgelik sana önemli bir ders fısıldıyor.','Şans çarkı hafifçe sana doğru dönüyor.','Bugünkü auran son derece parlak görünüyor.','Evren senden küçük bir adım bekliyor.','Geçmişteki bir kararın meyvesini vermek üzere.','Bugün doğru yerde ve doğru zamanda olacaksın.','Sezgilerin bugün normalden keskin çalışıyor.','Büyük bir değişim rüzgârı esmeye başladı.','Kaderin ipuçları her köşede karşına çıkıyor.'],
+         ['Ama hangi konuda olduklarını aralarında tartışıyorlar.','Kısaca: her şeye "hallederiz" demeyi artık bırak.','Maalesef üzerinde sadece "yarın tekrar dene" yazıyor.','Muhtemelen gece yarısı mutfak ışığını açık unuttun.','O adımın kanepeden kalkmak olması yeterli.','Tadı hafif ekşi ama en azından taze sayılır.','Tabii otobüsü iki saniye farkla kaçırmazsan.','Ama sadece "acaba fırını kapattım mı" konusunda.','Pencereyi kapatmazsan boynun tutulabilir.','Çoğu sadece unuttuğun şarj kablolarına benziyor.']],
+        [['Telefon bildirimlerin bugün şaşırtıcı biçimde yoğun.','Yeni bir uygulama hayatını kolaylaştırmaya aday.','Wi-Fi sinyalin bugün duygusal bir sınavda.','Açık bıraktığın tarayıcı sekmeleri seni çağırıyor.','Bulut depolama alanın önemli bir uyarı gönderiyor.','Kulaklıklarının biri gizemli bir yolculuğa çıkabilir.','Şifre yenileme ekranı seni yeniden özlemiş.','Algoritma bugün ruh hâlini fazla iyi çözmüş.','Uzun bir sesli mesaj almak üzeresin.','Bilgisayarının fanı derin düşüncelere daldı.'],
+         ['Yarısı sadece adım hedefini hatırlatan sahte alkışlar.','Önceki dört planlayıcı uygulamasıyla aynı klasörde uyuyacak.','Tam önemli cümleyi söyleyeceğin saniye donmayı seviyor.','İlk sekme 2023\'ten beri "sonra okurum" diye bekliyor.','İçinde 47 adet neredeyse aynı bulut fotoğrafı yatıyor.','Muhtemelen koltuk minderlerinin paralel evrenine gitti.','Yeni şifren yine eski şifrenin sonuna ünlem eklenmiş hâli.','Bu kadar nokta atışı video biraz ürkütücü oldu.','İlk kırk saniyesi sadece "şey, nasıl desem" ile geçecek.','Muhtemelen kırk beşinci sekmede sabrını yitirdi.']]
+      ]
+    },
+    en: {
+      standalone: [
+        'A closed mouth gathers no footnotes. Log off early today.',
+        'You will soon travel somewhere far—like the other side of the couch.',
+        'Help is on the way. Unfortunately, it\'s stuck in your inbox.',
+        'The early bird gets the worm, then spends all day tired about it.',
+        'Your greatest strength is optimism. Your greatest hobby is ignoring math.',
+        'Fortune smiles upon you. Sadly, it\'s a smirk.',
+        'An unexpected opportunity awaits, disguised as an email you didn\'t read.',
+        'You are one nap away from having decent opinions again.',
+        'A wise person learns from mistakes. You collect them like vinyl.',
+        'Good news arrives soon. Expect a follow-up fee.',
+        'Someone thinks highly of you. Probably a dog who wants toast.',
+        'Today\'s shortcut takes exactly 22 minutes longer.',
+        'Avoid people who clap when the plane lands—and avoid becoming one.',
+        'The light at the end of the tunnel is just your phone at 2 AM.',
+        'Prosperity favors the bold. Survival favors the hydrated.',
+        'Your lucky numbers are 0, 0, and however many hours of sleep you skipped.',
+        'Trust the process—right after you stop improvising the process.',
+        'A great adventure begins when your phone battery hits 4%.',
+        'Patience is a virtue. You currently have a free trial ending tonight.',
+        'Stop waiting for a sign. This mediocre cookie is the sign.'
+      ],
+      cats: [
+        [['Someone will notice your energy soon.','Romance is knocking on your door.','An old message may resurface tonight.','Your social circle feels unusually quiet today.','You have a secret admirer in a group chat.','Someone new is hanging on your every word.','The stars look mildly confused about your flirting.','You remain deeply mysterious to at least one person.','A family gathering will bring a surprise question.','It is almost time to open your heart.'],
+         ['Luckily, they have not seen your snacking habits yet.','They will probably leave a mute notification instead.','Take three breaths and drink tea before replying.','Everyone is busy analyzing read receipts.','They might just want to borrow your phone charger.','Mostly because they are trying to read your screen.','Sending memes still does not count as vulnerability.','Mainly because you only answer with a thumbs-up.','Smile politely and stare deeply into your water glass.','Maybe finish the five imaginary arguments in your head first.']],
+        [['A fresh chapter opens in your career.','Today\'s meeting may run slightly longer than expected.','Your boss truly admires your flexibility.','An important file awaits on your desktop.','A life-changing subject line sits in your inbox.','A quiet compliment is headed your way at work.','Your idea for a quick break sounds brilliant.','Teamwork makes you shine today.','Your productivity graph is inching upward.','A shiny new project is waiting behind door number two.'],
+         ['Mostly because nobody read the previous chapter.','A single email somehow mutated into three slide decks.','That usually means two extra tasks by Friday.','It is still named final_real_final_v2.pdf.','Opening it reveals another mandatory satisfaction survey.','Expect a tiny bonus assignment tucked right beneath it.','Congrats on completing minute one of a two-hour chat.','Everyone is silently preparing to hand you their chores.','That number does not subtract your coffee queue.','If the budget falls through, you still get the applause.']],
+        [['A surprise windfall could be near.','Your wallet let out a quiet sigh today.','A flash-sale notification is winking at you.','Your monthly budget looks remarkably brave.','You are dangerously close to free shipping.','Your financial intuition is unusually sharp.','Lost money may find its way back to you.','Your online cart has bonded emotionally with you.','A clever investing idea will cross your mind.','Your savings goal is genuinely inspiring.'],
+         ['Most likely a crumpled bill from last winter\'s coat.','Avoid opening your banking app before lunch.','Do not buy three extra items to save ten percent.','Its boss battle arrives at 9 PM via takeout.','Still, adding a mystery candle is not technically free.','Unfortunately, the third mug in your cart disagrees.','Right next to three faded receipts from Tuesday.','The relationship stays healthy until checkout.','Just do not base it entirely on anonymous comments.','Skip one latte a day and retire comfortably in 2089.']],
+        [['Your plan to sleep early tonight looks noble.','A brand-new workout routine is about to start.','Drinking eight glasses of water is back on the radar.','Your weekly screen-time report is ready.','The vegetables in your fridge are staring at you.','Tomorrow\'s alarm is warming up for battle.','Today feels ideal for reinventing yourself.','The bedroom chair has accepted a new career.','Your massive to-do list stands ready for glory.','A short walk to clear your head is advised.'],
+         ['Very convincing right until a 2 AM documentary.','Your gym bag has quietly filed for retirement.','Your third iced coffee still does not count as water.','Consider opening it alone with the lights dimmed.','At this stage, soup is their only dignified exit.','The snooze button takes gold again.','Please do not cut your own bangs to celebrate.','Neither a closet nor a floor—purely chaos.','Writing "make a list" as item one was bold.','If kitchen-to-couch counts, break out the trophy.']],
+        [['The stars have aligned in your favor.','Ancient wisdom whispers a lesson to you.','The wheel of fortune is nudging your way.','Your aura looks noticeably bright tonight.','The universe requests one small step forward.','A past choice is ready to bear fruit.','You will be in the right place at the right time.','Your instincts are sharper than usual today.','Winds of change are beginning to blow.','Clues about destiny surround you everywhere.'],
+         ['They are still arguing over which department, though.','Summary: please stop saying "I\'ll figure it out later."','Unfortunately, the only prize says "try again tomorrow."','You probably left the hallway light on again.','Standing up from the sofa qualifies as progress.','It tastes slightly sour, but hey, it\'s fresh.','Assuming you don\'t miss the bus by two seconds.','Specifically regarding whether you locked the front door.','Close the window unless you enjoy a stiff neck.','Most of them look suspiciously like tangled chargers.']],
+        [['Your phone notifications are unusually lively.','A new productivity app wants to save your life.','Your Wi-Fi signal is facing an emotional test.','Your open browser tabs are calling your name.','Cloud storage has sent a dramatic warning.','One earbud may soon embark on a quest.','A password-reset screen has missed your visits.','The algorithm understands your mood too well.','A very long voice note is approaching.','Your laptop fan has entered deep contemplation.'],
+         ['Half of them are just your watch cheering sarcastically.','It will sleep beside four other unused planners.','It exclusively freezes during your best sentence.','Tab one has been "for later" since 2023.','Containing 47 identical photos of the same cloud.','Destination: the parallel dimension under your couch.','Your new password will just add an exclamation mark.','That level of accuracy feels mildly invasive.','The first forty seconds are strictly throat-clearing.','Probably surrendered around tab forty-five.']]
+      ]
+    },
+    es: {
+      standalone: [
+        'Boca cerrada no acumula notas al pie. Desconéctate temprano.','Pronto viajarás muy lejos: al otro lado del sofá.',
+        'La ayuda va en camino, atrapada en tu bandeja de entrada.','La fortuna te sonríe. Lástima que sea sonrisa irónica.',
+        'Una siesta te separa de volver a tener buenas ideas.','Tus números de suerte son 0, 0 y las horas que no dormiste.',
+        'Deja de esperar una señal. Esta galleta mediocre es la señal.','La luz al final del túnel es tu celular a las 2 AM.',
+        'Quien madruga encuentra el gusano, y bosteza todo el día.','Tu mayor virtud es el optimismo; tu hobby, ignorar sumas.',
+        'Llegan buenas noticias. Revisa la letra pequeña.','Alguien piensa bien de ti. Seguro un perro que quiere pan.',
+        'El atajo de hoy tardará 22 minutos más.','Evita aplaudir al aterrizar.',
+        'El sabio aprende de errores. Tú los coleccionas como vinilos.','Una aventura empieza con 4% de batería.',
+        'Confía en el proceso apenas dejes de improvisarlo.','La suerte premia al valiente; hidratarse al sobreviviente.',
+        'Tu prueba gratis de paciencia vence esta noche.','Pocas calorías, demasiada verdad en esta galleta.'
+      ],
+      cats: [
+        [['Pronto alguien notará tu energía.','El romance toca tu puerta.','Un mensaje antiguo vuelve hoy.','Tu grupo anda muy callado.','Tienes un admirador secreto.','Alguien nuevo te escucha atento.','Los astros dudan de tu coqueteo.','Sigues siendo un misterio.','Pregunta sorpresa en familia.','Hora de abrir el corazón.'],
+         ['Aún no ve cómo comes de madrugada.','Mandará aviso en silencio.','Respira y toma agua antes de responder.','Todos miran última conexión.','Solo quiere pedir el cargador.','Intenta leer tu pantalla.','Memes no cuentan como sinceridad.','Solo contestas con pulgar arriba.','Sonríe y mira tu vaso.','Termina primero tus peleas mentales.']],
+        [['Nuevo capítulo laboral.','La reunión durará un poco más.','Admiran tu flexibilidad.','Archivo clave en escritorio.','Asunto explosivo en correo.','Elogio discreto hoy.','Tu idea de pausa brilla.','Trabajo en equipo hoy.','Productividad en alza.','Proyecto nuevo espera.'],
+         ['Nadie leyó el capítulo anterior.','Un correo mutó en tres presentaciones.','Significa dos tareas extra.','Se llama final_definitivo_v2.pdf.','Es otra encuesta obligatoria.','Viene con favor adicional.','Minuto uno de dos horas.','Todos te dejarán pendientes.','Falta descontar el café.','Al menos quedan aplausos.']],
+        [['Ganancia inesperada cerca.','Tu cartera suspiró hoy.','Oferta relámpago guiña el ojo.','Presupuesto muy valiente.','Cerca del envío gratis.','Intuición financiera alta.','Dinero perdido vuelve.','Tu carrito te ama.','Idea de ahorro cerca.','Meta admirable.'],
+         ['Billete del abrigo viejo.','No abras el banco aún.','No compres extra por 10%.','Prueba de fuego a las 9 PM.','Una vela no es gratis.','La tercera taza discrepa.','Junto a tres recibos viejos.','Bien hasta el pago.','No confíes solo en reseñas.','Sin café ahorras para 2089.']],
+        [['Dormir temprano suena noble.','Nueva rutina de ejercicio.','Ocho vasos de agua.','Reporte de pantalla listo.','Verduras mirándote fijo.','Alarma calentando motores.','Ideal para reinventarte.','La silla estrenó oficio.','Lista de pendientes lista.','Caminata breve sugerida.'],
+         ['Creíble hasta las 2 AM.','Tu maleta del gym se jubiló.','Café helado no es agua.','Ábrelo a solas.','Solo les queda la sopa.','Posponer gana otra vez.','No te cortes el fleco.','Puro arte moderno.','Poner "hacer lista" fue audaz.','Cocina al sofá cuenta poco.']],
+        [['Astros a tu favor.','Sabiduría antigua susurra.','Rueda de la fortuna gira.','Aura muy brillante.','Pide un pequeño paso.','Decisión dará frutos.','Lugar y momento justos.','Instinto afilado.','Vientos de cambio.','Pistas del destino.'],
+         ['Aún discuten en qué área.','Deja de decir "luego lo veo".','El premio dice "intenta mañana".','Dejaste la luz encendida.','Pararte del sillón ya vale.','Ácido pero fresco.','Si no pierdes el bus.','Sobre cerrar la puerta.','Cierra la ventana.','Parecen cables enredados.']],
+        [['Notificaciones animadas.','App nueva promete salvarte.','Wi-Fi en crisis.','Pestañas te llaman.','Nube mandó alerta.','Un audífono se fuga.','Claves te extrañan.','Algoritmo demasiado preciso.','Audio largo en camino.','Laptop reflexionando.'],
+         ['Aplausos falsos del reloj.','Dormirá con otras cuatro apps.','Se congela en tu mejor frase.','La primera es de 2023.','47 fotos de la misma nube.','Multiverso bajo el sofá.','Solo añadirás un signo.','Ya da un poco de miedo.','40 segundos de "eh, bueno".','Se rindió en la pestaña 45.']]
+      ]
+    },
+    de: {
+      standalone: [
+        'Bald reist du weit weg – ans andere Ende des Sofas.','Hilfe ist unterwegs. Leider steckt sie im Posteingang.',
+        'Das Glück lächelt dir zu. Leider etwas süffisant.','Ein Nickerchen trennt dich von klugen Ideen.',
+        'Glückszahlen: 0, 0 und fehlende Schlafstunden.','Warte nicht auf ein Zeichen. Dieser Keks ist es.',
+        'Licht am Tunnelende: dein Handy um 2 Uhr.','Deine Gedulds-Testphase endet heute.',
+        'Der frühe Vogel ist den ganzen Tag müde.','Hobby: Mathe ignorieren.',
+        'Gute Nachrichten mit Zusatzgebühr.','Jemand mag dich. Wohl ein Hund.',
+        'Die Abkürzung dauert 22 Minuten länger.','Meide Landungs-Klatscher.',
+        'Du sammelst Fehler wie Vinyl.','Abenteuer starten bei 4% Akku.',
+        'Vertraue dem Prozess ohne Sabotage.','Überleben liebt Wassertrinker.',
+        'Geh heute früh offline.','Wenig Kalorien, viel Wahrheit.'
+      ],
+      cats: [
+        [['Jemand bemerkt deine Energie.','Romantik klopft an.','Alte Nachricht taucht auf.','Freundeskreis ist ruhig.','Heimlicher Fan im Chat.','Jemand hört genau zu.','Sterne leicht verwirrt.','Du bleibst ein Rätsel.','Frage beim Familientreffen.','Zeit das Herz zu öffnen.'],
+         ['Kennt deine Snacks noch nicht.','Stumme Push statt Klingel.','Erst atmen, dann tippen.','Alle zählen Lesehaken.','Will wohl dein Ladekabel.','Liest heimlich mit.','Memes sind kein Mut.','Nur Daumen-hoch von dir.','Lächle ins Wasserglas.','Beende Kopfkino-Streits zuerst.']],
+        [['Neues Karriere-Kapitel.','Meeting dauert länger.','Flexibilität wird gelobt.','Datei auf dem Desktop.','Spannender Betreff.','Leises Lob heute.','Gute Pausen-Idee.','Stark im Team.','Produktivität steigt.','Neues Projekt wartet.'],
+         ['Altes Kapitel ungelesen.','Eine Mail wurde drei Folien.','Zwei Extra-Aufgaben bis Freitag.','Heißt final_echt_v2.pdf.','Nur nächste Umfrage.','Mini-Zusatzaufgabe dabei.','Minute eins von zwei Stunden.','Restarbeit wartet auf dich.','Kaffeeschlange fehlt noch.','Es bleibt der Applaus.']],
+        [['Kleiner Geldsegen nah.','Portemonnaie seufzte.','Rabatt zwinkert.','Mutiges Budget.','Nah am Gratisversand.','Scharfer Finanzinstinkt.','Geld taucht auf.','Warenkorb liebt dich.','Kluge Sparidee.','Starkes Sparziel.'],
+         ['Schein im Wintermantel.','Banking-App erst später.','Nicht drei Extras kaufen.','Lieferdienst um 21 Uhr.','Duftkerze ist nicht gratis.','Dritte Tasse widerspricht.','Neben alten Kassenbons.','Super bis zur Kasse.','Nicht nur Zufalls-Reviews.','Ohne Kaffee 2089 reich.']],
+        [['Früh schlafen klingt edel.','Neue Sportroutine.','Acht Gläser Wasser.','Bildschirmzeit bereit.','Gemüse starrt dich an.','Wecker wärmt sich auf.','Ideal für Neustart.','Stuhl mit neuem Job.','To-do-Liste bereit.','Kurzer Spaziergang.'],
+         ['Bis zur Doku um 2 Uhr.','Sporttasche in Frührente.','Eiskaffee ist kein Wasser.','Allein im Dunkeln öffnen.','Nur noch Suppe hilft.','Schlummern holt Gold.','Keinen Pony schneiden.','Reine Kunst.','Liste machen war mutig.','Küche-Sofa zählt kaum.']],
+        [['Sterne für dich.','Alte Weisheit flüstert.','Glücksrad dreht sich.','Helle Aura heute.','Ein kleiner Schritt.','Entscheidung fruchtet.','Richtige Zeit, richtiger Ort.','Scharfe Intuition.','Wind der Änderung.','Hinweise überall.'],
+         ['Sie streiten noch wo.','Hör auf mit "später dann".','Gewinn: "morgen wieder".','Flurlicht brennt noch.','Sofa verlassen reicht.','Leicht sauer, aber frisch.','Ohne Bus zu verpassen.','Ob abgeschlossen ist.','Fenster zu machen.','Ähnelt Kabelsalat.']],
+        [['Lebhafte Meldungen.','Neue App rettet dich.','WLAN in Krise.','Tabs rufen dich.','Cloud warnt.','Kopfhörer auf Reise.','Passwortfeld vermisst dich.','Algorithmus zu gut.','Lange Sprachnachricht.','Lüfter grübelt.'],
+         ['Ironischer Uhr-Applaus.','Schläft bei vier Planern.','Friert im besten Satz.','Tab eins seit 2023.','47 gleiche Wolkenfotos.','Parallelwelt unterm Sofa.','Nur ein Ausrufezeichen mehr.','Leicht gruselig.','40 Sekunden Räuspern.','Schluss bei Tab 45.']]
+      ]
+    }
+  };
+
+  /* Daily Almanac Catalog */
+  const ALMANAC = {
+    tr: {
+      vibes:['İstenmeyen Fikirler Günü','Hafif Pişmanlık Arifesi','Bozuk Şarj Kablosu Saati','Gönderilmeyen Taslaklar Döngüsü','Anlık Sepet Gecesi','Dinliyormuş Gibi Yapma Çağı','Soğumuş Çay Sabahı','Sesli Mesajdan Kaçış Günü','Şüpheli Saç Kesimi Kehaneti','Üçüncü Alarm Erteleme Şafağı'],
+      headlines:[
+        ['Bugün hırslarını kısık seste kullan.','Evren o maili tekrar okumanı öneriyor.','Küçük zaferler insanlardan kaçmakta gizli.','Özgüvenin güzel; yedek plan daha güzel.'],
+        ['Yıldızlar plan yapmıyor, kıs kıs gülüyor.','Başrol havası, figüran icraatı.','Buna sezgi deme. İki kere salladın.','Konfor alanın boşanmak istiyormuş.'],
+        ['Binlerce yıllık astronomi, üç alarmı ertelemen içinmiş.','Göksel ejderha bile taslaklarından yoruldu.','Yıldız tozusun ama genelde sandalye tozu.','Evren büyüyor, senin sabrın küçülüyor.']
+      ],
+      closers:['İnadına su iç ve telesekreterle tartışma.','Bugünkü hedef: "şüpheli derecede işlevsel".','İşler karışırsa Merkür\'ü suçla.','Büyük kararları yemekten sonraya bırak.'],
+      signs:{
+        RAT:['Tarayıcı sekmelerini biriktirip "araştırma" deme.','İkram masasındaki stratejik kibarlığın fark ediliyor.','Süresi geçmiş kupon hâlâ yatırım sayılmıyor.'],
+        OX:['Kimse istemeden yine tüm yükü omuzladın.','Restoran seçimini başkasına bırak.','Tek kelimelik "tamam." mesajı panik yaratıyor.'],
+        TIGER:['Bütün organizasyonu üstlenmene bir cümle kaldı.','Küçük yazıları en azından bir kez tara.','"Çok kolay" demeden altı saniye say.'],
+        RABBIT:['Bugün üç plan yerine sadece birini iptal et.','Önceden mesajsız aramalara hazırlan.','Ufak eleştiriyi üç perdelik tiyatro yapma.'],
+        DRAGON:['Zor mesaja cevap verdin diye trompet bekleme.','Spot ışığını on dakika paylaş; paslanmaz.','Başkalarının da takvimi olduğunu hatırla.'],
+        SNAKE:['Sessizliğin bilgelik değil "göndermeyi unuttum" gibi duruyor.','Dokuz saat beklemeden tek cümle kur.','Duruş yargıladığın çok belli oluyor.'],
+        HORSE:['Kaçış planın iptal ücretine kadar harika.','Yeni maceradan önce yarım işi bitir.','Salı randevusu özgürlüğüne tehdit değil.'],
+        GOAT:['Estetik mum ışığı kirayı ödemiyor.','Sepeti ödeme ekranından önce kapat.','Altı kokulu mum yerine çalışan pil al.'],
+        MONKEY:['Esprin komik ama zamanlaman felaket.','Ortamı karıştırıp masum oynama hakkın doldu.','12 saniye ciddi kalmayı dene.'],
+        ROOSTER:['Mutfak tezgâhı için denetim raporu istenmedi.','Bir şeyi "ama" eklemeden övmeyi dene.','İki dakika gecikme suç değil.'],
+        DOG:['Her tuhaf mesaj tonu komplo değil.','Akşam yemeğine kadar insanlara şans ver.','Sohbeti etik kuruluna çevirme.'],
+        PIG:['"Hak ettim" cümlesi bugün fazla mesai yapıyor.','Kısa market işini ziyafete çevirme.','Kendini şımartmadan bir işi bitir.']
+      }
+    },
+    en: {
+      vibes:['Day of Unsolicited Opinions','Eve of Mild Regret','Hour of Broken Chargers','Season of Unsent Drafts','Night of Impulse Carts','Era of Pretending to Listen','Morning of Cold Coffee','Dawn of Snoozed Alarms'],
+      headlines:[
+        ['Use your indoor ambitions today.','Reread that email before sending.','Small victories: avoiding people.','Confidence looks good; backup plans better.'],
+        ['The stars are laughing, not plotting.','Main-character energy, extra execution.','Stop calling guessing intuition.','Your comfort zone wants a divorce.'],
+        ['Millennia of astronomy led to three snoozes.','Even the celestial dragon is tired.','Mostly laundry-chair stardust.','The cosmos expands; your patience doesn\'t.']
+      ],
+      closers:['Drink water out of spite.','Aim for "suspiciously functional."','Blame Mercury if needed.','Wait until after lunch for big choices.'],
+      signs:{
+        RAT:['Stop calling tab hoarding research.','Your snack-table charm is obvious.','Expired coupons aren\'t investments.'],
+        OX:['You loaded the whole project silently again.','Let someone else pick dinner.','One-word "fine." causes tremors.'],
+        TIGER:['One speech away from running everything.','Skim the fine print once.','Count six seconds before saying "easy."'],
+        RABBIT:['Cancel only one plan today.','Brace for unannounced phone calls.','Skip turning feedback into opera.'],
+        DRAGON:['No trumpet fanfare for replying.','Share the spotlight ten minutes.','Others have calendars too.'],
+        SNAKE:['Silence looks like forgetting to send.','Skip the nine-hour mystery wait.','Your eyebrow judging is audible.'],
+        HORSE:['Escape plans meet cancellation fees.','Finish one half-built thing.','Tuesday appointments aren\'t prison.'],
+        GOAT:['Aesthetic lighting won\'t pay rent.','Close the cart before checkout.','Buy batteries, not candle #6.'],
+        MONKEY:['Funny joke, terrible timing.','No stirring drama while denying it.','Try 12 seconds of seriousness.'],
+        ROOSTER:['No kitchen audit requested.','Compliment without adding "but."','Two minutes late isn\'t illegal.'],
+        DOG:['Not every tone is a conspiracy.','Give reality until dinner.','Skip the brunch ethics trial.'],
+        PIG:['"You earned it" works overtime today.','Keep errands under three hours.','Finish one task before dessert.']
+      }
+    },
+    es: {
+      vibes:['Día de Opiniones No Pedidas','Víspera de Arrepentimiento','Hora de Cargadores Rotos','Ciclo de Borradores','Noche de Compras Impulsivas','Era de Fingir Atención'],
+      headlines:[
+        ['Usa tus ambiciones en volumen bajo.','Relee ese correo hoy.','Pequeñas victorias: evitar gente.'],
+        ['Las estrellas se ríen.','Energía protagonista, ejecución extra.','No fue intuición: adivinaste.'],
+        ['Milenios de astronomía para ignorar alarmas.','Eres polvo de silla.','Tu paciencia se encoge.']
+      ],
+      closers:['Toma agua por despecho.','Apunta a "sospechosamente funcional".','Culpa a Mercurio si falla.'],
+      signs:{
+        RAT:['No llames investigación a tantas pestañas.','Cupones vencidos no son inversión.'],
+        OX:['Cargaste todo otra vez en silencio.','Tu "bien." asusta.'],
+        TIGER:['Lee la letra pequeña una vez.','Cuenta seis segundos antes.'],
+        RABBIT:['Cancela solo un plan hoy.','Cuidado con llamadas sin aviso.'],
+        DRAGON:['Comparte el foco diez minutos.','Otros tienen agenda.'],
+        SNAKE:['Tu silencio parece olvido.','Envía una frase clara.'],
+        HORSE:['Termina algo antes de galopar.','Revisa recargos.'],
+        GOAT:['La luz bonita no paga renta.','Compra pilas reales.'],
+        MONKEY:['Buen chiste, pésimo momento.','Seriedad por 12 segundos.'],
+        ROOSTER:['Nadie pidió auditoría.','Elogia sin "pero".'],
+        DOG:['No todo es conspiración.','Espera hasta la cena.'],
+        PIG:['Termina una tarea antes del postre.','Consulta tu cartera.']
+      }
+    },
+    de: {
+      vibes:['Tag ungebetener Meinungen','Abend leiser Reue','Stunde defekter Kabel','Zyklus ungesendeter Mails','Nacht der Impulskäufe','Ära höflichen Nickens'],
+      headlines:[
+        ['Heute auf Zimmerlautstärke ehrgeizig.','Mail noch mal lesen.','Kleine Siege im Ausweichen.'],
+        ['Die Sterne kichern nur.','Hauptrollen-Ego, Statisten-Output.','Du hast nur geraten.'],
+        ['Jahrtausende für drei Wecker.','Sternenstaub vom Wäschestuhl.','Geduld schrumpft.']
+      ],
+      closers:['Trink Wasser aus Trotz.','Ziel: verdächtig funktionsfähig.','Gib Merkur die Schuld.'],
+      signs:{
+        RAT:['Tabs sind keine Recherche.','Gutscheine sind keine Anlage.'],
+        OX:['Wieder alles still geschleppt.','Dein "passt." macht Angst.'],
+        TIGER:['Einmal Kleingedrucktes lesen.','Sechs Sekunden warten.'],
+        RABBIT:['Nur einen Plan absagen.','Vorsicht vor Anrufen.'],
+        DRAGON:['Rampenlicht zehn Minuten teilen.','Andere haben Termine.'],
+        SNAKE:['Schweigen wirkt vergessen.','Klare Antwort senden.'],
+        HORSE:['Erst eins fertig machen.','Stornogebühr prüfen.'],
+        GOAT:['Schönes Licht zahlt keine Miete.','Batterien statt Kerze.'],
+        MONKEY:['Starker Witz, mieses Timing.','Zwölf Sekunden Ernst.'],
+        ROOSTER:['Kein Küchen-Audit nötig.','Loben ohne "aber".'],
+        DOG:['Nicht alles ist Verschwörung.','Bis abends warten.'],
+        PIG:['Aufgabe vor dem Dessert.','Geldbeutel fragen.']
+      }
+    }
+  };
+
+  const OMENS_POOL = {
+    tr: {
+      obj:['Sessize alınmamış mikrofon','Sallanan bir sandalye','Salı gününden kalan fiş','Gürültü engelleyen kulaklık','Tek kalmış bir çorap','Aşırı ağır bir kupa','Temassızlık yapan kablo','Mürekkebi bitmiş kalem','Anlamsız post-it notu','Ters dönmüş şemsiye','Pilsiz kumanda','Kapağı kayıp saklama kabı'],
+      col:['Morluk Moru','Pasif-Agresif Bej','Kredi Borcu Kırmızısı','Vergi İncelemesi Grisi','Ilık Matcha','Gece 3 Laciverti','Pazartesi Grisi','Soğumuş Çay Kahvesi','Şarj %2 Kırmızısı','Şüpheli Hardal','Yanlış Anlaşılmış Lila','Wi-Fi Kesik Siyahı'],
+      avd:['40 saniyeden uzun ses kaydı','"Kısa bir soru" yazmak','Ekran süresi raporuna bakmak','Öğleden önce banka uygulaması','Yorum bölümlerinde gezinmek','Kendi kâkülünü kesmek','Noktalı "Tamam." mesajı','Gece 2\'de sepete eklemek','Navigasyonla tartışmak','"5 dakikaya oradayım" demek','Okunmamış mailleri saymak','Aç karnına markete girmek']
+    },
+    en: {
+      obj:['An unmuted microphone','A wobbly IKEA chair','A receipt from Tuesday','Noise-canceling headphones','One mismatched sock','A suspiciously heavy mug','A 43-degree charger','A pen that only works sideways','An unread terms PDF','A lukewarm scone','A lidless Tupperware','A half-empty lip balm'],
+      col:['Bruise Purple','Passive-Aggressive Beige','Overdraft Crimson','Tax-Audit Grey','Lukewarm Matcha','3AM-Regret Navy','Expired-Milk Ivory','Suspicious Ochre','Low-Battery Red','Monday-Fog Charcoal','Printer-Low Cyan','Caffeinated Terracotta'],
+      avd:['40+ second voice notes','Saying "quick question"','Checking screen-time report','Banking apps before lunch','Reading comment sections','Cutting your own bangs','Sending "ok." with a period','Grocery shopping hungry','Explaining jokes to relatives','2 AM impulse carts','12-step routines at 11 PM','Texting "you up?"']
+    },
+    es: {
+      obj:['Micrófono sin silenciar','Silla floja','Recibo del martes','Auriculares aislantes','Calcetín huérfano','Taza pesada','Cargador al 3%','Bolígrafo seco','Post-it misterioso','Paraguas roto','Control sin pilas','Cuchara perdida'],
+      col:['Morado Moretón','Beige Pasivo-Agresivo','Rojo Sobregiro','Gris Auditoría','Matcha Tibio','Azul Arrepentimiento','Amarillo Bostezo','Verde Alerta','Café Frío','Naranja Duda','Blanco Leche','Negro Sin Wi-Fi'],
+      avd:['Audios de 40+ seg','Decir "pregunta rápida"','Ver tiempo de pantalla','Banco antes de comer','Leer comentarios','Cortarse el fleco','"Ok." con punto','Compras a las 2 AM','Discutir con el GPS','Decir "llego en 5"','Contar correos','Dieta el domingo']
+    },
+    de: {
+      obj:['Nicht stummes Mikro','Wackeliger Stuhl','Kassenbon von Dienstag','Noise-Cancelling-Hörer','Einzelne Socke','Schwere Tasse','Wackelkontakt-Kabel','Leerer Kuli','Rätselhafter Zettel','Verbogener Schirm','Leere Fernbedienung','Halbvolle Flasche'],
+      col:['Blauer-Fleck-Violett','Passiv-Aggressiv-Beige','Konto-Minus-Rot','Steuerprüf-Grau','Lauwarmes Matcha','3-Uhr-Reue-Blau','Gähn-Gelb','Montag-Grau','Kalt-Kaffee-Braun','Akku-Rot','Unschulds-Weiß','Kein-WLAN-Schwarz'],
+      avd:['40s+ Sprachnachricht','"Kurze Frage" schreiben','Bildschirmzeit prüfen','Banking vor Mittag','Kommentare lesen','Pony selbst schneiden','"Ok." mit Punkt','Online-Shop nachts','Mit Navi streiten','"Bin gleich da"','Mails zählen','Spontan-IKEA']
+    }
+  };
+
+  const HOURS = ['10:17 – 10:21','14:04 – 14:19','16:42 – 16:45','19:11 – 19:26','23:58 – 23:59','08:55 – 09:02','18:30 – 18:41','13:12 – 13:18','15:29 – 15:37','21:14 – 21:22','12:08 – 12:14','17:51 – 17:59'];
+
+  const METER_VERDICTS = {
+    tr:[
+      ['Biri enerjini seviyor; atıştırmalık tarzını henüz duymadı.','Meme atarak flört etmek hâlâ kaçış sayılır.','Yeşil bayraklar var ama kısık gözle bakıyorsun.'],
+      ['Meşgul görünmek modern başarının %68\'idir.','Mail olabilecek toplantı: bugün üç tane var.','Mikrofon kapalı kaldıkça akıl sağlığı idare ediyor.'],
+      ['Ücretsiz kargo hâlâ ücretsiz değil.','Kahve uygulaması bildirim attıkça cüzdan iç çekiyor.','Bütçe gece 9\'da siparişe yeniliyor.'],
+      ['Zarif bir ipek ipliğe tutunuyor.','İki aksiliğe bakar, deniz fenerine taşınırsın.','Dışarıda sakin, içeride vahşi rakun.']
+    ],
+    en:[
+      ['Someone likes your vibe; hasn\'t heard you snack.','Flirting via meme still avoids vulnerability.','Green flags appear; you squint till beige.'],
+      ['Looking busy is 68% of modern success.','One email turned into three meetings.','Mute stays on. Sanity holds.'],
+      ['Free shipping is still not free.','Wallet sighs at every coffee push.','Budget yields to 9 PM takeout.'],
+      ['Hanging by a silk thread.','Two inconveniences from a lighthouse.','Calm outside, feral raccoon inside.']
+    ],
+    es:[
+      ['A alguien le gustas; falta oír tus snacks.','Memes siguen siendo evasión.','Banderas verdes vistas con sospecha.'],
+      ['Parecer ocupado es 68% del éxito.','Tres juntas evitables hoy.','Micrófono apagado salva cordura.'],
+      ['Envío gratis no es gratis.','La cartera suspira por café.','Presupuesto cae a las 9 PM.'],
+      ['Hilo de seda elegante.','A dos molestias de un faro.','Calma fuera, mapache dentro.']
+    ],
+    de:[
+      ['Jemand mag deinen Vibe.','Memes zählen nicht als Flirt.','Grüne Flaggen wirken beige.'],
+      ['Beschäftigt wirken ist 68% Erfolg.','Drei unnötige Meetings heute.','Stumm geschaltet rettet Nerven.'],
+      ['Gratisversand ist nicht gratis.','Kaffee-Apps quälen den Beutel.','Budget endet um 21 Uhr.'],
+      ['Stilvoller Seidenfaden.','Fast ab in den Leuchtturm.','Außen ruhig, innen Waschbär.']
+    ]
+  };
+
+  /* ==================== HELPERS ==================== */
+  function fromBirthYear(y) {
+    const year = Math.max(1920, Math.min(2026, parseInt(y, 10) || 1990));
+    const offset = (((year - 1900) % 12) + 12) % 12;
+    const sign = SIGNS[offset];
+    const d = ((year % 10) + 10) % 10;
+    const elKey = (d <= 1) ? 'METAL' : (d <= 3) ? 'WATER' : (d <= 5) ? 'WOOD' : (d <= 7) ? 'FIRE' : 'EARTH';
+    return { sign: sign.key, element: elKey, year };
+  }
+
+  function todayKey() {
+    const n = new Date();
+    const start = new Date(n.getFullYear(), 0, 0);
+    const doy = Math.floor((n - start) / 86400000);
+    return `${n.getFullYear()}-${doy}`;
+  }
+
+  function dayOfYear() {
+    const n = new Date();
+    return Math.floor((n - new Date(n.getFullYear(), 0, 0)) / 86400000);
+  }
+
+  function hashMix(...parts) {
+    let h = 23;
+    for (const p of parts) h = Math.imul(h, 37) + (p | 0);
+    return Math.abs(h);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  function pickCookie(lang, seed, step) {
+    const deck = COOKIE_DECKS[lang] || COOKIE_DECKS.en;
+    const catCount = deck.cats.length;
+    const cycleSize = catCount + 1;
+    const safeSeed = Math.abs(seed);
+    const safeStep = Math.abs(step);
+    const slot = (safeStep + (safeSeed % cycleSize)) % cycleSize;
+    if (slot === catCount) {
+      const si = (Math.floor(safeSeed / cycleSize) + Math.floor(safeStep / cycleSize) * 3) % deck.standalone.length;
+      return deck.standalone[si];
+    }
+    const [openers, punch] = deck.cats[slot];
+    const round = Math.floor((safeSeed + safeStep) / cycleSize);
+    const oi = (safeSeed + round * 3 + slot * 7) % openers.length;
+    const pi = (safeSeed * 5 + round * 7 + slot * 11 + Math.floor(round / openers.length)) % punch.length;
+    return `${openers[oi]} ${punch[pi]}`;
+  }
+
+  function scoreColor(score) {
+    if (score < 35) return 'var(--danger)';
+    if (score < 62) return 'var(--warn)';
+    return 'var(--okay)';
+  }
+
+  function compatResult(aKey, bKey, lang, salt) {
+    const a = SIGN_MAP[aKey], b = SIGN_MAP[bKey];
+    const diff = Math.abs(a.idx - b.idx);
+    const isSame = aKey === bKey;
+    const isClash = diff === 6;
+    const isTrine = diff === 4 || diff === 8;
+    const h = hashMix(a.idx + 3, b.idx + 7, salt);
+    let score = isSame ? 48 : isClash ? 12 + (h % 18) : isTrine ? 76 + (h % 21) : 34 + (h % 36);
+    const aN = a.names[lang], bN = b.names[lang];
+    const labels = {
+      tr: isSame ? 'Yankı Odası Deluxe' : score < 25 ? 'Uzaklaştırma Kararı Yolda' : score < 45 ? 'Hatalar Komedisi' : score < 68 ? 'Kaos İçinde İdare Eder' : score < 84 ? 'Şüpheli Derecede İyi' : 'Çekilmez Güçlü Çift',
+      en: isSame ? 'Echo Chamber VIP' : score < 25 ? 'Restraining Order Vibe' : score < 45 ? 'Comedy of Errors' : score < 68 ? 'Chaotically Tolerable' : score < 84 ? 'Suspiciously Functional' : 'Insufferable Power Duo',
+      es: isSame ? 'Cámara de eco VIP' : score < 25 ? 'Orden de alejamiento' : score < 45 ? 'Comedia de errores' : score < 68 ? 'Caóticamente tolerables' : score < 84 ? 'Sospechosamente funcionales' : 'Pareja insoportable',
+      de: isSame ? 'Echokammer Deluxe' : score < 25 ? 'Abstandsgebot läuft' : score < 45 ? 'Komödie der Fehler' : score < 68 ? 'Chaotisch erträglich' : score < 84 ? 'Verdächtig funktional' : 'Selbstgefälliges Duo'
+    };
+    const sum = {
+      tr: isSame ? `İki ${aN} aynı evde: kimse bulaşıkları yıkamıyor.` : isClash ? `Klasik baş düşmanlar! ${aN} ile ${bN} kütüphanede zil çalar gibi çarpışır.` : isTrine ? `Nadir göksel ateşkes! ${aN} ile ${bN} birbirinin hayallerini büyütür.` : `${aN} ile ${bN} aynı arabaya binsin, navigasyon 12 km sonra pes eder.`,
+      en: isSame ? `Two ${aN}s together: nobody washes the dishes.` : isClash ? `Classic rivals! ${aN} and ${bN} collide like cymbals in a library.` : isTrine ? `Rare cosmic truce! ${aN} and ${bN} amplify each other effortlessly.` : `Put ${aN} and ${bN} in one car and GPS quits in 12 miles.`,
+      es: isSame ? `Dos ${aN}: nadie lava los platos.` : isClash ? `¡Rivales clásicos! ${aN} y ${bN} chocan fuerte.` : isTrine ? `¡Tregua rara! ${aN} y ${bN} brillan juntos.` : `Pon a ${aN} y ${bN} en un coche y el GPS renuncia.`,
+      de: isSame ? `Zwei ${aN}: niemand wäscht ab.` : isClash ? `Erzfeinde! ${aN} und ${bN} krachen heftig.` : isTrine ? `Seltener Frieden zwischen ${aN} und ${bN}.` : `Ins selbe Auto und das Navi kündigt.`
+    };
+    const det = {
+      tr:[['Havalimanına aslında kaçta çıkılacağı.','Dört günlük yemeğin yenip yenmeyeceği.'][h%2],'Dönüş yolunda tüm masadakileri birlikte gömmek.','Sırf gururdan yanlış yolda ısrar etmek.','Sonunda sadece kedi videosu atarak konuşmak.'],
+      en:[['What time to leave for the airport.','Whether 4-day leftovers are still food.'][h%2],'Jointly roasting the whole dinner party on the drive home.','Doubling down on a wrong turn out of pure pride.','Speaking exclusively in cat memes.'],
+      es:[['A qué hora salir al aeropuerto.','Si las sobras aún sirven.'][h%2],'Criticar juntos a toda la cena de vuelta.','Doblar la apuesta en un mal giro por orgullo.','Hablar solo con memes de gatos.'],
+      de:[['Wann man wirklich zum Flughafen muss.','Ob Reste von vor vier Tagen essbar sind.'][h%2],'Auf dem Heimweg alle gemeinsam roasten.','Aus Stolz zweimal falsch abbiegen.','Nur noch Katzen-Memes senden.']
+    }[lang];
+    return { score, label: labels[lang], summary: sum[lang], first: det[0], best: det[1], worst: det[2], end: det[3] };
+  }
+
+  /* ==================== EMBEDDED SVG ART ==================== */
+  function almanacSvg() {
+    return `<svg class="banner-svg" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="almBg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1E100C"/><stop offset="55%" stop-color="#4A1713"/><stop offset="100%" stop-color="#14100E"/>
+        </linearGradient>
+        <radialGradient id="moonGlow" cx="78%" cy="32%" r="34%">
+          <stop offset="0%" stop-color="#FDE3A2" stop-opacity=".95"/>
+          <stop offset="45%" stop-color="#E5B94C" stop-opacity=".28"/>
+          <stop offset="100%" stop-color="#E5B94C" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#14100E" stop-opacity=".92"/>
+          <stop offset="62%" stop-color="#14100E" stop-opacity=".68"/>
+          <stop offset="100%" stop-color="#14100E" stop-opacity=".2"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="360" fill="url(#almBg)"/>
+      <circle cx="500" cy="115" r="170" fill="url(#moonGlow)"/>
+      <circle cx="500" cy="115" r="56" fill="#FDE3A2" opacity=".92"/>
+      <circle cx="500" cy="115" r="72" fill="none" stroke="#E5B94C" stroke-opacity=".35" stroke-dasharray="4 6" stroke-width="2"/>
+      <path d="M0 290 Q120 220 260 275 T540 245 T640 280 V360 H0 Z" fill="#180F0C" opacity=".82"/>
+      <path d="M0 315 Q160 260 330 305 T640 275 V360 H0 Z" fill="#110B09" opacity=".9"/>
+      <circle cx="110" cy="70" r="2" fill="#FFE08D" opacity=".8"/><circle cx="290" cy="48" r="1.5" fill="#FFE08D" opacity=".7"/>
+      <circle cx="380" cy="90" r="2.2" fill="#FFE08D" opacity=".8"/><circle cx="585" cy="60" r="1.8" fill="#FFE08D" opacity=".6"/>
+      <rect width="640" height="360" fill="url(#shade)"/>
+    </svg>`;
+  }
+
+  function cookieSvg() {
+    return `<svg class="banner-svg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="ckBg" cx="50%" cy="38%" r="72%">
+          <stop offset="0%" stop-color="#4A2D12"/><stop offset="55%" stop-color="#22140D"/><stop offset="100%" stop-color="#120C0A"/>
+        </radialGradient>
+        <linearGradient id="ckGold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#F8D27A"/><stop offset="55%" stop-color="#CF9630"/><stop offset="100%" stop-color="#8A5612"/>
+        </linearGradient>
+        <linearGradient id="ckShade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#14100E" stop-opacity=".18"/>
+          <stop offset="48%" stop-color="#14100E" stop-opacity=".28"/>
+          <stop offset="100%" stop-color="#14100E" stop-opacity=".92"/>
+        </linearGradient>
+      </defs>
+      <rect width="600" height="450" fill="url(#ckBg)"/>
+      <circle cx="300" cy="175" r="155" fill="#E5B94C" opacity=".09"/>
+      <circle cx="300" cy="175" r="118" fill="none" stroke="#E5B94C" stroke-opacity=".2" stroke-dasharray="3 9" stroke-width="2"/>
+      <!-- Left half cookie -->
+      <path d="M180 185 C155 120 225 75 288 122 L272 200 C235 232 195 220 180 185 Z" fill="url(#ckGold)" stroke="#6B3F0A" stroke-width="3"/>
+      <!-- Right half cookie -->
+      <path d="M312 122 C375 75 445 120 420 185 C405 220 365 232 328 200 Z" fill="url(#ckGold)" stroke="#6B3F0A" stroke-width="3"/>
+      <!-- Paper slip peeking out -->
+      <path d="M242 155 L358 148 L368 182 L252 190 Z" fill="#FAF3E6" stroke="#D5C5AF" stroke-width="2"/>
+      <line x1="266" y1="168" x2="342" y2="163" stroke="#B83227" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Crumbs -->
+      <circle cx="245" cy="238" r="4" fill="#E5B94C" opacity=".8"/><circle cx="352" cy="232" r="3" fill="#CF9630" opacity=".8"/>
+      <circle cx="315" cy="248" r="2.5" fill="#F8D27A" opacity=".7"/><circle cx="278" cy="244" r="3" fill="#B87A1D" opacity=".75"/>
+      <rect width="600" height="450" fill="url(#ckShade)"/>
+    </svg>`;
+  }
+
+  /* ==================== STATE ==================== */
+  const defaultState = {
+    lang: 'tr',
+    birthYear: 1990,
+    sign: 'HORSE',
+    element: 'METAL',
+    intensity: 1, // 0 mild, 1 brutal, 2 existential
+    theme: 'dark',
+    onboarded: false,
+    cookieCracksToday: 0,
+    cookieCrackDate: todayKey(),
+    clashA: 'HORSE',
+    clashB: 'RAT'
+  };
+
+  function loadState() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (saved && typeof saved === 'object') return { ...defaultState, ...saved };
+    } catch {}
+    return { ...defaultState };
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  let state = loadState();
+  // Refresh per-launch random seeds so Daily Almanac, Omens & Cookies change on every entry!
+  const sessionSeed = Math.floor(Math.random() * 900000) + 1;
+  const cookieSeed = Math.floor(Math.random() * 90000) + 1;
+  let sessionCookieCracks = 0;
+  let activeTab = 'today';
+  let activeElementGuide = state.element;
+  let signSearch = '';
+  let clashSalt = 0;
+  let showLangMenu = false;
+  let showSettings = false;
+  let showPicker = false;
+  let dossierSign = null;
+  let onbStep = 0;
+  let onbYearInput = String(state.birthYear);
+  let onbYearError = false;
+  let toastTimer = null;
+  let toastMsg = '';
+  let cookieAnim = false;
+
+  function effectiveCracks() {
+    const tk = todayKey();
+    if (state.cookieCrackDate !== tk) {
+      state.cookieCrackDate = tk;
+      state.cookieCracksToday = 0;
+      saveState();
+    }
+    return state.cookieCracksToday;
+  }
+
+  function applyTheme() {
+    let mode = state.theme;
+    if (mode === 'system') {
+      mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    }
+    document.documentElement.setAttribute('data-theme', mode);
+    document.documentElement.lang = state.lang;
+  }
+
+  function showToast(msg) {
+    toastMsg = msg;
+    render();
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toastMsg = ''; render(); }, 3200);
+  }
+
+  function copyShare(text) {
+    if (navigator.share) {
+      navigator.share({ text }).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text) {
+    const t = STRINGS[state.lang];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(t.copied)).catch(() => showToast(t.copied));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch {}
+      ta.remove(); showToast(t.copied);
+    }
+  }
+
+  /* ==================== GENERATORS ==================== */
+  function buildForecast() {
+    const l = state.lang;
+    const signObj = SIGN_MAP[state.sign];
+    const elObj = EL_MAP[state.element];
+    const base = hashMix(signObj.idx + 1, elObj ? ELEMENTS.indexOf(elObj) + 3 : 3, dayOfYear());
+
+    const alm = ALMANAC[l];
+    const vibe = alm.vibes[hashMix(sessionSeed, signObj.idx * 7, 13) % alm.vibes.length];
+    const hPool = alm.headlines[state.intensity];
+    const headline = hPool[hashMix(sessionSeed, signObj.idx * 11, state.intensity * 5) % hPool.length];
+    const sLines = alm.signs[state.sign];
+    const sLine = sLines[hashMix(sessionSeed, signObj.idx * 17, 37) % sLines.length];
+    const closer = alm.closers[hashMix(sessionSeed, signObj.idx * 23, 43) % alm.closers.length];
+    const sName = signObj.names[l], eName = elObj.names[l];
+    const openerMap = {
+      tr: [`Bugün klasik ${eName} ${sName} enerjisi sahnede.`,`Gece yarısına kadar zirve ${eName} ${sName} saçmalığı bekleniyor.`,`Koca evrende bir ${eName} ${sName} hâlâ doğaçlama gidiyor.`],
+      en: [`Classic ${eName} ${sName} energy is trending today.`,`Peak ${eName} ${sName} nonsense forecast until midnight.`,`One ${eName} ${sName} still insists on winging it.`],
+      es: [`Energía clásica de ${sName} de ${eName}.`,`Locura máxima de ${sName} de ${eName} hoy.`,`Un ${sName} de ${eName} sigue improvisando.`],
+      de: [`Klassische ${eName}-${sName}-Energie heute.`,`Maximales ${eName}-${sName}-Chaos erwartet.`,`Ein ${eName}-${sName} improvisiert tapfer.`]
+    };
+    const prophecy = `${openerMap[l][state.intensity]} ${sLine} ${closer}`;
+
+    const op = OMENS_POOL[l];
+    const omens = {
+      obj: op.obj[(hashMix(sessionSeed, signObj.idx * 13 + 5, 71) + signObj.idx) % op.obj.length],
+      col: op.col[(hashMix(sessionSeed, signObj.idx * 19 + 11, 79) + signObj.idx * 3) % op.col.length],
+      avd: op.avd[(hashMix(sessionSeed, signObj.idx * 29 + 17, 83) + signObj.idx * 5) % op.avd.length],
+      hr: HOURS[(hashMix(sessionSeed, signObj.idx * 37 + 23, 97) + signObj.idx * 7) % HOURS.length]
+    };
+
+    const mv = METER_VERDICTS[l];
+    const t = STRINGS[l];
+    const meters = [0,1,2,3].map(i => {
+      const sc = 15 + (hashMix(base, i * 17 + 11) % 75);
+      return { name: t.meters[i], score: sc, verdict: mv[i][hashMix(base, i * 29 + 7) % mv[i].length] };
+    });
+
+    const prof = PROFILES[l][state.sign];
+    const eg = ELEMENT_GUIDES[l][state.element];
+    const ef = ELEMENT_FLAVORS[l][state.element];
+    const pTitle = { tr:`${elObj.symbol} ${eName} ${sName} Raporu`, en:`${elObj.symbol} ${eName} ${sName} Dossier`, es:`${elObj.symbol} Análisis ${sName} de ${eName}`, de:`${elObj.symbol} ${eName}-${sName}-Analyse` }[l];
+    const pLead = {
+      tr:`${eName} ${sName} (${prof[0]}) olarak: ${prof[1]} Çevrendekiler ${prof[2][0].toLowerCase()} özelliğini sever; ta ki ${prof[3][0].toLowerCase()} huyun devreye girene kadar.`,
+      en:`As a ${eName} ${sName} (${prof[0]}): ${prof[1]} People admire ${prof[2][0].toLowerCase()} until ${prof[3][0].toLowerCase()} takes the wheel.`,
+      es:`Como ${sName} de ${eName} (${prof[0]}): ${prof[1]} Admiran ${prof[2][0].toLowerCase()} hasta que aparece ${prof[3][0].toLowerCase()}.`,
+      de:`Als ${eName}-${sName} (${prof[0]}): ${prof[1]} Man schätzt ${prof[2][0].toLowerCase()}, bis ${prof[3][0].toLowerCase()} übernimmt.`
+    }[l];
+    const pClose = {
+      tr:`Özetle gizli korkun olan "${prof[4]}" ile arandaki mesafe kısa. Denge tavsiyesi: ${eg[3]}`,
+      en:`In short, your secret fear ("${prof[4]}") is closer than you admit. Balance tip: ${eg[3]}`,
+      es:`En resumen, tu miedo secreto ("${prof[4]}") sigue ahí. Consejo: ${eg[3]}`,
+      de:`Kurz: Deine geheime Angst ("${prof[4]}") bleibt real. Tipp: ${eg[3]}`
+    }[l];
+
+    const infExact = INFAMOUS.find(f => f.sign === state.sign && f.el === state.element);
+    const inf = infExact || INFAMOUS.find(f => f.sign === state.sign);
+
+    const locale = l === 'tr' ? 'tr-TR' : l === 'es' ? 'es-ES' : l === 'de' ? 'de-DE' : 'en-US';
+    const dateLabel = new Date().toLocaleDateString(locale, { weekday:'short', day:'numeric', month:'short' });
+
+    return { dateLabel, vibe, headline, prophecy, omens, meters, analysis:{ title:pTitle, paras:[pLead, ef, pClose] }, infamous:inf, exactMatch: !!infExact };
+  }
+
+  /* ==================== RENDERERS ==================== */
+  function sealHtml(emoji, elKey, size = 48) {
+    const cls = EL_MAP[elKey] ? EL_MAP[elKey].cls : 'el-metal';
+    const fs = Math.round(size * 0.52);
+    return `<div class="seal ${cls}" style="width:${size}px;height:${size}px;font-size:${fs}px" aria-hidden="true">${emoji}</div>`;
+  }
+
+  function renderOnboarding() {
+    const t = STRINGS[state.lang];
+    if (onbStep === 0) {
+      return `<div class="onboarding"><div class="onb-card">
+        <div>${sealHtml('🐉','FIRE',68)}</div>
+        <div class="eyebrow">${esc(t.onbTag)}</div>
+        <h1 class="serif" style="margin:0;font-size:28px">${esc(t.onbLangTitle)}</h1>
+        <p class="muted small" style="margin:0">${esc(t.onbLangSub)}</p>
+        <div class="lang-grid">
+          ${LANGUAGES.map(lg => `<button class="lang-tile ${state.lang===lg.code?'active':''}" data-act="onb-lang" data-val="${lg.code}">${lg.short} · ${lg.name}</button>`).join('')}
+        </div>
+        <button class="btn btn-primary btn-full" data-act="onb-next">${esc(t.cont)}</button>
+      </div></div>`;
+    }
+    if (onbStep === 1) {
+      return `<div class="onboarding"><div class="onb-card">
+        <div>${sealHtml('🌙','WATER',64)}</div>
+        <h1 class="serif" style="margin:0;font-size:26px">${esc(t.onbYearTitle)}</h1>
+        <p class="muted small" style="margin:0">${esc(t.onbYearSub)}</p>
+        <input class="text-input" id="onbYearInput" type="number" min="1920" max="2026" value="${esc(onbYearInput)}" placeholder="1990" style="text-align:center;font-size:20px;font-weight:700" />
+        ${onbYearError ? `<div class="small" style="color:var(--danger);font-weight:600">${esc(t.onbYearErr)}</div>` : ''}
+        <div class="btn-row">
+          <button class="btn btn-outline" data-act="onb-back">←</button>
+          <button class="btn btn-primary" data-act="onb-reveal">${esc(t.onbReveal)}</button>
+        </div>
+      </div></div>`;
+    }
+    const r = fromBirthYear(onbYearInput);
+    const sObj = SIGN_MAP[r.sign], eObj = EL_MAP[r.element];
+    const prof = PROFILES[state.lang][r.sign];
+    return `<div class="onboarding"><div class="onb-card">
+      <div>${sealHtml(sObj.emoji, r.element, 84)}</div>
+      <div class="eyebrow">${esc(t.onbYourIs)} • ${r.year}</div>
+      <h1 class="serif" style="margin:0;font-size:30px">${esc(sObj.names[state.lang])} • ${eObj.symbol} ${esc(eObj.names[state.lang])}</h1>
+      <div style="font-weight:700;color:var(--tertiary)">${esc(prof[0])}</div>
+      <p class="muted small" style="margin:0">${esc(prof[1])}</p>
+      <button class="btn btn-primary btn-full" data-act="onb-finish">${esc(t.onbEnter)}</button>
+    </div></div>`;
+  }
+
+  function renderToday(f) {
+    const t = STRINGS[state.lang];
+    const l = state.lang;
+    const sObj = SIGN_MAP[state.sign], eObj = EL_MAP[state.element];
+    const prof = PROFILES[l][state.sign];
+    const inf = f.infamous;
+    const infSignObj = SIGN_MAP[inf.sign], infElObj = EL_MAP[inf.el];
+
+    return `
+      <button class="sign-header" data-act="open-picker">
+        ${sealHtml(sObj.emoji, state.element, 48)}
+        <div class="sign-header-main">
+          <div class="sign-header-name">${esc(sObj.names[l])} • ${esc(eObj.names[l])} <span style="color:var(--tertiary);font-size:13px">▾</span></div>
+          <div class="sign-header-sub">${state.birthYear} • ${esc(prof[0])}</div>
+        </div>
+        <span class="badge">${esc(t.intLabels[state.intensity].toUpperCase())}</span>
+      </button>
+
+      <section>
+        <div class="eyebrow-row"><span class="eyebrow">${esc(t.personalizedTitle)}</span></div>
+        <div class="card card-gold card-pad" style="display:flex;flex-direction:column;gap:12px">
+          <h2 class="serif" style="margin:0;font-size:20px">${esc(f.analysis.title)}</h2>
+          ${f.analysis.paras.map(p => `<p style="margin:0;font-size:15px">${esc(p)}</p>`).join('')}
+        </div>
+      </section>
+
+      <div class="card card-gold">
+        <div class="banner-box">
+          ${almanacSvg()}
+          <div class="banner-overlay">
+            <div><span class="badge badge-gold">${esc(t.dailyAlmanac)} • ${esc(f.dateLabel.toUpperCase())}</span></div>
+            <div style="max-width:88%">
+              <div class="banner-vibe">${esc(f.vibe)}</div>
+              <h2 class="banner-headline serif">${esc(f.headline)}</h2>
+            </div>
+          </div>
+        </div>
+        <div class="card-pad" style="display:flex;flex-direction:column;gap:14px">
+          <p style="margin:0;font-size:15px">${esc(f.prophecy)}</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-act="go-cookie">🥠 ${esc(t.crackAnother)}</button>
+            <button class="btn btn-outline" data-act="share-almanac">${esc(t.share)}</button>
+          </div>
+        </div>
+      </div>
+
+      <section>
+        <div class="eyebrow-row"><span class="eyebrow">${esc(t.damageReport)}</span></div>
+        <div class="card card-pad">
+          ${f.meters.map(m => `
+            <div class="meter-item">
+              <div class="meter-head"><span>${esc(m.name)}</span><span style="color:${scoreColor(m.score)}">${m.score}%</span></div>
+              <div class="meter-track"><div class="meter-fill" style="width:${m.score}%;background:${scoreColor(m.score)}"></div></div>
+              <div class="meter-verdict">${esc(m.verdict)}</div>
+            </div>`).join('')}
+        </div>
+      </section>
+
+      <section>
+        <div class="eyebrow-row">
+          <span class="eyebrow">${esc(t.omensTitle)}</span>
+          <span class="eyebrow-hint">${esc(t.omensHint)}</span>
+        </div>
+        <div class="omens-grid">
+          <div class="omen-tile"><span class="omen-label">🧿 ${esc(t.luckyObject)}</span><span class="omen-val">${esc(f.omens.obj)}</span></div>
+          <div class="omen-tile"><span class="omen-label">🎨 ${esc(t.luckyColor)}</span><span class="omen-val">${esc(f.omens.col)}</span></div>
+          <div class="omen-tile"><span class="omen-label">⚠️ ${esc(t.avoidToday)}</span><span class="omen-val">${esc(f.omens.avd)}</span></div>
+          <div class="omen-tile"><span class="omen-label">⏰ ${esc(t.leastHour)}</span><span class="omen-val">${esc(f.omens.hr)}</span></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="eyebrow-row"><span class="eyebrow">${esc(t.infamousTitle)}</span></div>
+        <div class="card card-gold card-pad" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;gap:12px">
+            ${sealHtml(infSignObj.emoji, inf.el, 52)}
+            <div style="flex:1;min-width:0">
+              <div class="serif" style="font-size:19px;font-weight:700">${esc(inf.name)}</div>
+              <div class="small muted">${inf.year} • ${esc(inf.era[l])}</div>
+              <div style="margin-top:5px"><span class="badge">${esc(f.exactMatch ? t.infamousExact : t.infamousSign)} • ${infElObj.symbol} ${esc(infElObj.names[l])}</span></div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div>
+            <div class="info-k">${esc(t.infamousWhy)}</div>
+            <div class="small">${esc(inf.bad[l])}</div>
+          </div>
+          <div>
+            <div class="info-k">${esc(t.infamousLink)}</div>
+            <div class="small" style="font-style:italic">${esc(inf.link[l])}</div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderCookie() {
+    const t = STRINGS[state.lang];
+    const cracks = effectiveCracks();
+    const locked = cracks >= MAX_DAILY_COOKIES;
+    const rem = Math.max(0, MAX_DAILY_COOKIES - cracks);
+    const sIdx = SIGN_MAP[state.sign].idx;
+    const cookieText = pickCookie(state.lang, cookieSeed + sIdx * 13, sessionCookieCracks + cracks);
+
+    return `
+      <div class="card card-gold ${cookieAnim ? 'cookie-pop' : ''}">
+        <div class="banner-box cookie">
+          ${cookieSvg()}
+          <div class="banner-overlay">
+            <div><span class="badge ${locked ? 'badge-err' : 'badge-gold'}">${cracks}/${MAX_DAILY_COOKIES} • ${esc(t.cookieQuota)}: ${rem}</span></div>
+            <p class="cookie-slip serif">“${esc(cookieText)}”</p>
+          </div>
+        </div>
+        ${locked ? `<div class="warning-box">
+          <span style="font-size:18px">⚠️</span>
+          <div><strong>${esc(t.cookieLimitTitle)}</strong><div style="margin-top:2px">${esc(t.cookieLimitWarn)}</div></div>
+        </div>` : ''}
+        <div class="card-pad">
+          <div class="btn-row">
+            <button class="btn ${locked ? 'btn-locked' : 'btn-primary'}" data-act="crack-cookie">
+              ${locked ? '⚠️ ' + esc(t.cookieLocked) : '🥠 ' + esc(t.crackAnother)}
+            </button>
+            <button class="btn btn-outline" data-act="share-cookie" aria-label="${esc(t.share)}">${esc(t.share)}</button>
+          </div>
+          <div class="small muted" style="text-align:center;margin-top:10px">${esc(t.deckNote)}</div>
+        </div>
+      </div>
+
+      <section>
+        <div class="eyebrow-row"><span class="eyebrow">${esc(t.brutality)}</span></div>
+        <div class="segmented">
+          ${[0,1,2].map(i => `<button class="${state.intensity===i?'active':''}" data-act="set-int" data-val="${i}">${esc(t.intLabels[i])}</button>`).join('')}
+        </div>
+        <div class="small muted" style="margin-top:8px">${esc(t.intDesc[state.intensity])}</div>
+      </section>
+
+      <button class="btn btn-primary btn-full" data-act="roast-now">🔔 ${esc(t.roastMeNow)}</button>
+    `;
+  }
+
+  function renderClash() {
+    const t = STRINGS[state.lang];
+    const l = state.lang;
+    const res = compatResult(state.clashA, state.clashB, l, clashSalt);
+    const aObj = SIGN_MAP[state.clashA], bObj = SIGN_MAP[state.clashB];
+    const mySign = SIGN_MAP[state.sign];
+    const worstObj = SIGN_MAP[mySign.worst], bestObj = SIGN_MAP[mySign.best];
+
+    return `
+      <p class="muted small" style="margin:0">${esc(t.clashSub)}</p>
+      <div class="card card-gold card-pad" style="display:flex;flex-direction:column;gap:16px">
+        <div class="clash-pickers">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+            ${sealHtml(aObj.emoji, aObj.fixed, 56)}
+            <span class="eyebrow" style="font-size:10px">${esc(t.firstSuspect)}</span>
+            <select class="select-box" id="clashASel">${SIGNS.map(s => `<option value="${s.key}" ${s.key===state.clashA?'selected':''}>${s.emoji} ${esc(s.names[l])}</option>`).join('')}</select>
+          </div>
+          <div style="font-size:20px;font-weight:800;color:var(--primary)">VS</div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+            ${sealHtml(bObj.emoji, bObj.fixed, 56)}
+            <span class="eyebrow" style="font-size:10px">${esc(t.secondSuspect)}</span>
+            <select class="select-box" id="clashBSel">${SIGNS.map(s => `<option value="${s.key}" ${s.key===state.clashB?'selected':''}>${s.emoji} ${esc(s.names[l])}</option>`).join('')}</select>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div style="text-align:center">
+          <div class="score-ring" style="color:${scoreColor(res.score)}">${res.score}%</div>
+          <div class="serif" style="font-size:20px;font-weight:700;margin-top:6px">${esc(res.label)}</div>
+          <p class="small muted" style="margin:6px 0 0">${esc(res.summary)}</p>
+        </div>
+        <div>
+          <div class="info-row"><div class="info-k">${esc(t.firstArg)}</div><div class="small">${esc(res.first)}</div></div>
+          <div class="info-row"><div class="info-k">${esc(t.bestCase)}</div><div class="small">${esc(res.best)}</div></div>
+          <div class="info-row"><div class="info-k">${esc(t.worstCase)}</div><div class="small">${esc(res.worst)}</div></div>
+          <div class="info-row"><div class="info-k">${esc(t.howEnds)}</div><div class="small">${esc(res.end)}</div></div>
+        </div>
+        <button class="btn btn-outline btn-full" data-act="rand-clash">🎲 ${esc(t.randomize)}</button>
+      </div>
+
+      <div class="omens-grid">
+        <button class="omen-tile" data-act="quick-clash" data-val="${worstObj.key}" style="text-align:left">
+          <span class="omen-label">💥 ${esc(t.worstNemesis)}</span>
+          <span class="omen-val">${worstObj.emoji} ${esc(worstObj.names[l])}</span>
+        </button>
+        <button class="omen-tile" data-act="quick-clash" data-val="${bestObj.key}" style="text-align:left">
+          <span class="omen-label">🤝 ${esc(t.leastAwful)}</span>
+          <span class="omen-val">${bestObj.emoji} ${esc(bestObj.names[l])}</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function renderSigns() {
+    const t = STRINGS[state.lang];
+    const l = state.lang;
+    const eg = ELEMENT_GUIDES[l][activeElementGuide];
+    const elMeta = EL_MAP[activeElementGuide];
+    const q = signSearch.trim().toLowerCase();
+    const filtered = SIGNS.filter(s => {
+      if (!q) return true;
+      const p = PROFILES[l][s.key];
+      return `${s.names[l]} ${p[0]} ${p[1]} ${p[3].join(' ')}`.toLowerCase().includes(q);
+    });
+
+    return `
+      <section>
+        <div class="eyebrow-row"><span class="eyebrow">${esc(t.elementsTitle)}</span></div>
+        <p class="small muted" style="margin:0 0 10px">${esc(t.elementsNote)}</p>
+        <div class="chip-row">
+          ${ELEMENTS.map(el => `<button class="el-chip ${activeElementGuide===el.key ? 'active '+el.cls : ''}" data-act="sel-el" data-val="${el.key}">${el.symbol} ${esc(el.names[l])}</button>`).join('')}
+        </div>
+        <div class="card card-pad ${elMeta.cls}" style="margin-top:10px;border-width:1.5px;display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong class="serif" style="font-size:18px">${elMeta.symbol} ${esc(elMeta.names[l])}</strong>
+            <span class="badge badge-gold">${esc(t.yearDigits)}: ${elMeta.digits}</span>
+          </div>
+          <div style="font-style:italic;font-size:13px;font-weight:600">${esc(eg[0])}</div>
+          <p class="small" style="margin:0">${esc(eg[1])}</p>
+          <div class="info-k" style="margin-top:4px">${esc(t.traitsLabel)}</div>
+          <div class="tag-list">${eg[2].map(tr => `<span class="tag">${esc(tr)}</span>`).join('')}</div>
+          <div class="info-k" style="margin-top:4px">${esc(t.balanceLabel)}</div>
+          <div class="small">${esc(eg[3])}</div>
+        </div>
+      </section>
+
+      <input class="text-input" id="signSearch" type="search" value="${esc(signSearch)}" placeholder="${esc(t.searchHint)}" />
+
+      <div class="signs-grid">
+        ${filtered.map(s => {
+          const p = PROFILES[l][s.key];
+          const isYou = s.key === state.sign;
+          return `<button class="sign-card ${isYou?'is-you':''}" data-act="open-dossier" data-val="${s.key}">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              ${sealHtml(s.emoji, s.fixed, 44)}
+              ${isYou ? `<span class="badge">${esc(t.youBadge)}</span>` : ''}
+            </div>
+            <div style="font-weight:700;font-size:15px">${esc(s.names[l])}</div>
+            <div class="small muted">${esc(p[0])}</div>
+          </button>`;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function renderModals() {
+    const t = STRINGS[state.lang];
+    const l = state.lang;
+    let out = '';
+
+    if (dossierSign) {
+      const s = SIGN_MAP[dossierSign];
+      const p = PROFILES[l][s.key];
+      const fx = EL_MAP[s.fixed];
+      const isYang = s.idx % 2 === 0;
+      const polText = isYang
+        ? {tr:'Yang (Dışa Dönük / Aktif)',en:'Yang (Active / Bold)',es:'Yang (Activo)',de:'Yang (Aktiv)'}[l]
+        : {tr:'Yin (İçe Dönük / Stratejik)',en:'Yin (Calm / Strategic)',es:'Yin (Estratégico)',de:'Yin (Strategisch)'}[l];
+      out += `<div class="modal-backdrop" data-act="close-modals">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+          <div class="modal-head">
+            <div style="display:flex;align-items:center;gap:12px">
+              ${sealHtml(s.emoji, s.fixed, 54)}
+              <div>
+                <h3 class="modal-title serif">${esc(s.names[l])}</h3>
+                <div class="small muted">${esc(p[0])} • ${esc(t.years)}: ${s.years}</div>
+              </div>
+            </div>
+            <button class="icon-btn" data-act="close-modals">✕</button>
+          </div>
+          <p class="small" style="margin:0;font-style:italic">“${esc(p[1])}”</p>
+          <div class="omens-grid">
+            <div class="omen-tile"><span class="omen-label">${esc(t.polarity)}</span><span class="omen-val small">${esc(polText)}</span></div>
+            <div class="omen-tile"><span class="omen-label">${esc(t.fixedEl)}</span><span class="omen-val small">${fx.symbol} ${esc(fx.names[l])}</span></div>
+            <div class="omen-tile"><span class="omen-label">${esc(t.luckyNums)}</span><span class="omen-val small">${s.nums}</span></div>
+            <div class="omen-tile"><span class="omen-label">${esc(t.luckyDir)}</span><span class="omen-val small">${esc(s.dir[l])}</span></div>
+          </div>
+          <div><div class="info-k">${esc(t.strengths)}</div><ul class="clean">${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+          <div><div class="info-k">${esc(t.flaws)}</div><ul class="clean">${p[3].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+          <div class="info-row"><div class="info-k">${esc(t.fear)}</div><div class="small">${esc(p[4])}</div></div>
+          <div class="info-row"><div class="info-k">${esc(t.career)}</div><div class="small">${esc(p[5])}</div></div>
+          <div><div class="info-k">${esc(t.variants)}</div><div class="tag-list" style="margin-top:6px">
+            ${ELEMENTS.map(el => `<span class="tag">${el.symbol} ${esc(el.names[l])}</span>`).join('')}
+          </div></div>
+          <button class="btn btn-primary btn-full" data-act="clash-with" data-val="${s.key}">⚡ ${esc(t.clashWith)} ${esc(s.names[l])}</button>
+        </div>
+      </div>`;
+    }
+
+    if (showSettings) {
+      const sObj = SIGN_MAP[state.sign], eObj = EL_MAP[state.element];
+      out += `<div class="modal-backdrop" data-act="close-modals">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+          <div class="modal-head"><h3 class="modal-title serif">${esc(t.settingsTitle)}</h3><button class="icon-btn" data-act="close-modals">✕</button></div>
+          <div class="sign-header" style="cursor:default">
+            ${sealHtml(sObj.emoji, state.element, 46)}
+            <div class="sign-header-main">
+              <div class="sign-header-name">${esc(sObj.names[l])} • ${esc(eObj.names[l])}</div>
+              <div class="sign-header-sub">${state.birthYear}</div>
+            </div>
+            <button class="btn btn-outline" style="min-height:38px;padding:0 12px" data-act="settings-picker">${esc(t.change)}</button>
+          </div>
+          <div><div class="info-k" style="margin-bottom:6px">${esc(t.brutality)}</div>
+            <div class="segmented">${[0,1,2].map(i=>`<button class="${state.intensity===i?'active':''}" data-act="set-int" data-val="${i}">${esc(t.intLabels[i])}</button>`).join('')}</div>
+          </div>
+          <div><div class="info-k" style="margin-bottom:6px">${esc(t.appearance)}</div>
+            <div class="segmented">${['system','dark','light'].map(m=>`<button class="${state.theme===m?'active':''}" data-act="set-theme" data-val="${m}">${esc(t.themes[m])}</button>`).join('')}</div>
+          </div>
+          <div><div class="info-k" style="margin-bottom:6px">${esc(t.language)}</div>
+            <div class="lang-grid">${LANGUAGES.map(lg=>`<button class="lang-tile ${state.lang===lg.code?'active':''}" style="min-height:44px;font-size:13px" data-act="set-lang" data-val="${lg.code}">${lg.short} · ${lg.name}</button>`).join('')}</div>
+          </div>
+          <button class="btn btn-outline btn-full" data-act="replay-onb">↺ ${esc(t.replayIntro)}</button>
+        </div>
+      </div>`;
+    }
+
+    if (showPicker) {
+      out += `<div class="modal-backdrop" data-act="close-modals">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+          <div class="modal-head"><h3 class="modal-title serif">${esc(t.pickerTitle)}</h3><button class="icon-btn" data-act="close-modals">✕</button></div>
+          <p class="small muted" style="margin:0">${esc(t.pickerSub)}</p>
+          <div class="info-k">${esc(t.byYear)}</div>
+          <div class="btn-row">
+            <input class="text-input" id="pickerYearInput" type="number" min="1920" max="2026" value="${state.birthYear}" />
+            <button class="btn btn-primary" style="flex:0 0 auto" data-act="apply-year">✓</button>
+          </div>
+          <div class="info-k" style="margin-top:6px">${esc(t.pickDirect)}</div>
+          <div class="year-chip-grid">
+            ${SIGNS.map(s=>`<button class="pick-sign-btn ${s.key===state.sign?'active':''}" data-act="pick-sign" data-val="${s.key}"><span style="font-size:22px">${s.emoji}</span><span>${esc(s.names[l])}</span></button>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    }
+
+    return out;
+  }
+
+  function render() {
+    applyTheme();
+    const root = document.getElementById('root');
+    if (!state.onboarded) {
+      root.innerHTML = renderOnboarding() + (toastMsg ? `<div class="toast">${esc(toastMsg)}</div>` : '');
+      return;
+    }
+
+    const t = STRINGS[state.lang];
+    const forecast = buildForecast();
+    const navs = [
+      { id:'today', icon:'✨', label:t.navToday },
+      { id:'cookie', icon:'🥠', label:t.navCookie },
+      { id:'clash', icon:'⚡', label:t.navClash },
+      { id:'signs', icon:'📖', label:t.navSigns }
+    ];
+    const topTitle = activeTab==='today' ? t.appTitle : activeTab==='cookie' ? t.cookieTitle : activeTab==='clash' ? t.clashTitle : t.signsTitle;
+    const body = activeTab==='today' ? renderToday(forecast) : activeTab==='cookie' ? renderCookie() : activeTab==='clash' ? renderClash() : renderSigns();
+
+    root.innerHTML = `
+      <div class="app-shell">
+        <header class="topbar">
+          <h1 class="topbar-title serif">${esc(topTitle)}</h1>
+          <div class="topbar-actions">
+            <div class="lang-menu-wrap">
+              <button class="icon-btn lang-btn" data-act="toggle-lang">🌐 ${state.lang.toUpperCase()}</button>
+              ${showLangMenu ? `<div class="dropdown">
+                ${LANGUAGES.map(lg=>`<button class="${state.lang===lg.code?'active':''}" data-act="set-lang" data-val="${lg.code}"><span>${lg.name}</span><span>${state.lang===lg.code?'✓':''}</span></button>`).join('')}
+              </div>` : ''}
+            </div>
+            <button class="icon-btn" data-act="open-settings" aria-label="${esc(t.settingsTitle)}">⚙️</button>
+          </div>
+        </header>
+
+        <div class="main-wrap">
+          <aside class="rail">
+            ${navs.map(n=>`<button class="nav-item ${activeTab===n.id?'active':''}" data-act="tab" data-val="${n.id}">
+              <span class="nav-pill">${n.icon}</span><span class="nav-label">${esc(n.label)}</span>
+            </button>`).join('')}
+          </aside>
+          <main class="content">${body}</main>
+        </div>
+
+        <nav class="bottom-nav">
+          ${navs.map(n=>`<button class="nav-item ${activeTab===n.id?'active':''}" data-act="tab" data-val="${n.id}">
+            <span class="nav-pill">${n.icon}</span><span class="nav-label">${esc(n.label)}</span>
+          </button>`).join('')}
+        </nav>
+      </div>
+      ${renderModals()}
+      ${toastMsg ? `<div class="toast">${esc(toastMsg)}</div>` : ''}
+    `;
+
+    // Re-bind inputs cleanly
+    const searchEl = document.getElementById('signSearch');
+    if (searchEl) {
+      searchEl.addEventListener('input', e => {
+        const pos = e.target.selectionStart;
+        signSearch = e.target.value;
+        render();
+        const next = document.getElementById('signSearch');
+        if (next) { next.focus(); next.setSelectionRange(pos, pos); }
+      });
+    }
+    const cA = document.getElementById('clashASel');
+    if (cA) cA.addEventListener('change', e => { state.clashA = e.target.value; saveState(); render(); });
+    const cB = document.getElementById('clashBSel');
+    if (cB) cB.addEventListener('change', e => { state.clashB = e.target.value; saveState(); render(); });
+    cookieAnim = false;
+  }
+
+  /* ==================== EVENTS ==================== */
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn) {
+      if (showLangMenu) { showLangMenu = false; render(); }
+      return;
+    }
+    const act = btn.dataset.act;
+    const val = btn.dataset.val;
+    const t = STRINGS[state.lang];
+
+    switch (act) {
+      case 'onb-lang': state.lang = val; saveState(); render(); break;
+      case 'onb-next': onbStep = 1; onbYearError = false; render(); break;
+      case 'onb-back': onbStep = 0; render(); break;
+      case 'onb-reveal': {
+        const inp = document.getElementById('onbYearInput');
+        const y = parseInt(inp ? inp.value : onbYearInput, 10);
+        if (!y || y < 1920 || y > 2026) { onbYearError = true; render(); break; }
+        onbYearInput = String(y); onbYearError = false; onbStep = 2; render(); break;
+      }
+      case 'onb-finish': {
+        const r = fromBirthYear(onbYearInput);
+        state.birthYear = r.year; state.sign = r.sign; state.element = r.element;
+        state.clashA = r.sign; activeElementGuide = r.element; state.onboarded = true;
+        saveState(); render(); break;
+      }
+      case 'tab': activeTab = val; showLangMenu = false; window.scrollTo(0,0); render(); break;
+      case 'go-cookie': activeTab = 'cookie'; window.scrollTo(0,0); render(); break;
+      case 'toggle-lang': showLangMenu = !showLangMenu; render(); break;
+      case 'set-lang': state.lang = val; showLangMenu = false; saveState(); render(); break;
+      case 'set-int': state.intensity = parseInt(val, 10); saveState(); render(); break;
+      case 'set-theme': state.theme = val; saveState(); render(); break;
+      case 'open-settings': showSettings = true; showLangMenu = false; render(); break;
+      case 'open-picker': showPicker = true; render(); break;
+      case 'settings-picker': showSettings = false; showPicker = true; render(); break;
+      case 'close-modals': showSettings = false; showPicker = false; dossierSign = null; render(); break;
+      case 'apply-year': {
+        const inp = document.getElementById('pickerYearInput');
+        const r = fromBirthYear(inp ? inp.value : state.birthYear);
+        state.birthYear = r.year; state.sign = r.sign; state.element = r.element;
+        state.clashA = r.sign; activeElementGuide = r.element; showPicker = false;
+        saveState(); render(); break;
+      }
+      case 'pick-sign': state.sign = val; state.clashA = val; showPicker = false; saveState(); render(); break;
+      case 'replay-onb': showSettings = false; state.onboarded = false; onbStep = 0; saveState(); render(); break;
+      case 'crack-cookie': {
+        const c = effectiveCracks();
+        if (c >= MAX_DAILY_COOKIES) { showToast(t.cookieLimitWarn); break; }
+        state.cookieCracksToday = c + 1; sessionCookieCracks++; cookieAnim = true;
+        saveState(); render(); break;
+      }
+      case 'share-cookie': {
+        const sIdx = SIGN_MAP[state.sign].idx;
+        const txt = pickCookie(state.lang, cookieSeed + sIdx * 13, sessionCookieCracks + effectiveCracks());
+        copyShare(`“${txt}” — ${t.appTitle}`); break;
+      }
+      case 'share-almanac': {
+        const f = buildForecast();
+        const sObj = SIGN_MAP[state.sign];
+        copyShare(`${sObj.emoji} ${sObj.names[state.lang]} (${f.dateLabel})\n\n"${f.headline}"\n\n${f.prophecy}`); break;
+      }
+      case 'roast-now': {
+        const f = buildForecast();
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification(`${SIGN_MAP[state.sign].emoji} ${t.appTitle}`, { body: f.headline });
+          showToast(t.notifOk);
+        } else if ('Notification' in window && Notification.permission !== 'denied') {
+          Notification.requestPermission().then(p => {
+            if (p === 'granted') { new Notification(`${SIGN_MAP[state.sign].emoji} ${t.appTitle}`, { body: f.headline }); showToast(t.notifOk); }
+            else showToast(`${f.headline}`);
+          });
+        } else {
+          showToast(`${t.notifNo} "${f.headline}"`);
+        }
+        break;
+      }
+      case 'rand-clash': {
+        const a = SIGNS[Math.floor(Math.random()*12)].key;
+        const others = SIGNS.filter(s => s.key !== a);
+        const b = others[Math.floor(Math.random()*others.length)].key;
+        state.clashA = a; state.clashB = b; clashSalt++; saveState(); render(); break;
+      }
+      case 'quick-clash': state.clashA = state.sign; state.clashB = val; clashSalt++; saveState(); render(); break;
+      case 'sel-el': activeElementGuide = val; render(); break;
+      case 'open-dossier': dossierSign = val; render(); break;
+      case 'clash-with': state.clashA = state.sign; state.clashB = val; dossierSign = null; activeTab = 'clash'; saveState(); window.scrollTo(0,0); render(); break;
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
